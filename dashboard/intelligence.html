@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pennant · Business intelligence</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/delivery.css"><link rel="stylesheet" href="/intelligence.css"><script defer src="/intelligence.js"></script></head>
+<body>
+
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Business intelligence · September 2026 replay</div>
+<h1>Retention outlook</h1><p>Explore the value of retaining subscribers and the cost of reaching them.</p></div>
+<div class="actions"><button id="reset">Reset</button><button class="primary" id="brief" disabled>Download brief <span aria-hidden="true">↓</span></button></div></div>
+<div role="alert" id="error" hidden></div><div role="status" id="loading">Loading verified predictions…</div>
+<div id="app" hidden>
+<div class="filters"><label>Snapshot<select id="day"></select></label><label>Plan<select id="plan"></select></label><label>Channel<select id="channel"></select></label><label>Region<select id="region"></select></label><button id="edit">Edit assumptions</button></div>
+<div id="assumptions"></div>
+<div class="views" role="group" aria-label="Analysis views"><button data-page="outlook" aria-pressed="true">Overview</button><button data-page="members">Customer value</button><button data-page="scenarios">Scenario lab</button><button data-page="governance">Governance</button></div>
+<div id="mainResults">
+<section class="kpis" id="kpis" aria-label="Scenario results"></section>
+<div class="columns"><div>
+<div id="outlook">
+<section class="card"><div class="line"><h2>Revenue forecast</h2><select id="measure" aria-label="Forecast metric"><option value="revenue">Renewal revenue</option><option value="gain">Revenue gain</option></select></div>
+<div class="legend"><span>Baseline</span><span>With outreach</span></div>
+<div id="chart"></div><label for="period" class="sr">Forecast period</label><input id="period" type="range" min="1" value="1">
+<div id="readout"></div></section>
+<section class="card"><div class="line"><h2>Revenue at risk</h2><select aria-label="Break down exposure by" id="segment"><option value="region">Region</option><option value="channel">Channel</option><option value="plan">Plan</option></select></div>
+<p>Choose a group to filter the full analysis.</p><div id="split"></div></section>
+</div>
+<div id="members" hidden>
+<section class="card"><div class="line"><h2>Retention priorities</h2><button id="csv">Export CSV ↓</button></div>
+<p>Net value includes the cost of contact. The CSV includes every subscriber in the filtered cohort, with the selected list marked.</p>
+<div class="tools17"><input id="search" aria-label="Find subscriber" placeholder="Subscriber ID" inputmode="numeric"><select id="include" aria-label="Show subscribers"><option value="all">All subscribers</option><option value="yes">Selected</option><option value="no">Outside list</option></select><select id="order" aria-label="Rank customers by"><option value="increment">Net value</option><option value="clv">Lifetime value</option><option value="risk">Churn risk</option></select></div>
+<div class="scroll" role="region" aria-label="Subscriber rankings" tabindex="0"><table><thead><tr><th>Subscriber</th><th>Risk</th><th>CLV</th><th>Net</th><th>Decision</th></tr></thead><tbody id="ranks"></tbody></table></div>
+<div id="profile"></div></section></div>
+<div id="scenarios" hidden>
+<section class="card"><div class="line"><h2>What changes the decision?</h2><button id="pin">Pin current case</button></div><p>Adjust assumptions to compare the current case with the pinned case for this cohort.</p><div id="comparison"></div><button id="tune">Change assumptions</button> <button id="restore">Restore pinned case</button></section>
+<section class="card"><h2>Response sensitivity</h2><p>Each row recalculates the best list at that assumed reduction in first-period churn. Choose a row to try it.</p><div id="sensitivity"></div></section>
+</div>
+<div id="governance" hidden>
+<section class="card"><div class="line"><h2>Selection audit</h2><select id="group" aria-label="Audit dimension"><option value="plan">Plan</option><option value="channel">Channel</option><option value="region">Region</option></select></div>
+<div id="gap"></div><div class="scroll" tabindex="0" role="region" aria-label="Performance by segment"><table><thead><tr><th>Group</th><th>Selected</th><th>95% interval</th><th>Recall</th><th>FPR</th><th>Brier</th></tr></thead><tbody id="fairness"></tbody></table></div>
+<p>Selection intervals use Wilson’s method. Recall measures the share of churners selected. FPR measures the share of non-churners selected. Brier uses the original score. A dash means the denominator is zero.</p>
+<p>Limited evidence means fewer than 20 people or fewer than five of either outcome. Plan, channel and region cannot establish demographic fairness.</p></section>
+<section class="card"><h2>Model &amp; review record</h2><div id="lineage"></div><div id="record"></div>
+{% if user.role == 'operator' %}
+<form id="review"><label for="disposition">Review status</label><select id="disposition"><option>Reviewed</option><option>Needs investigation</option></select><label for="note">Reason · visible to signed-in users</label><textarea id="note" minlength="5" maxlength="300" required></textarea>
+<button class="primary">Record permanent review</button></form>
+{% endif %}<p>One review per scenario. Review records do not authorize or send outreach.</p></section></div></div>
+<aside>
+<section class="card assistant">
+<div class="line"><h2><span class="star" aria-hidden="true">✦</span> Ask Pennant</h2><small>Local NLP</small></div>
+<p>Ask about these subscribers or try a different contact limit.</p>
+<form id="ask"><label class="sr" for="question">Ask a question about the replay</label><textarea id="question" maxlength="250" placeholder="What if we contact 10 people?" required></textarea><button class="primary">Ask <span aria-hidden="true">→</span></button></form>
+<div id="answer" role="status"></div><div id="prompts"><button>Which region has the most revenue at risk?</button><button>Compare CLV by plan</button><button>What if we contact 10?</button></div>
+</section>
+<section class="card"><h2>Executive summary</h2><div id="summary"></div></section>
+<section class="card"><h2>Weekly reports</h2><p>Default replay scenario and live service totals at generation time.</p><div id="archives"></div></section>
+</aside>
+</div></div>
+<details class="card method"><summary>Method, assumptions and limits</summary>
+<p>Each date is one independent view of a fictional membership base. The same subscriber can appear in multiple weeks. The revenue figures use illustrative prices per 30 days. Annual plans use their normalized price. No billing history is available.</p>
+<p>The frozen September model estimates 30-day churn. We multiply risk by one plus the relative adjustment and cap it at 100%. The revenue forecast assumes this risk repeats. CLV is the expected discounted contribution from future renewals over the chosen horizon. It excludes the current payment.</p>
+<p>The 5th–95th percentile range uses 80 paired subscriber bootstrap refits. It captures model variation only. The contact scenario reduces churn at the first renewal only. Later periods return to baseline risk. We select positive incremental margin after cost until capacity is reached. Actions are hypotheses for testing.</p>
+<p>The assistant uses local text matching to select supported calculations. Only verified replay data and the displayed assumptions enter its answers. Live activity is separate. No message leaves this service.</p></details>
+</div>
+</main>
+<dialog id="drawer" aria-labelledby="drawerTitle"><form id="inputs"><h2 id="drawerTitle">Planning assumptions</h2><p>Prices and effects are illustrative. Enter whole numbers.</p><div id="parameters"></div><div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Apply scenario</button></div></form></dialog>
+</body></html>

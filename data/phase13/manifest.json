@@ -1,0 +1,35 @@
+{
+  "source": "synthetic",
+  "run": "2a99bd35e644b496",
+  "version": "49537c2c4d9a47e0",
+  "train_n": 12000,
+  "test_n": 6000,
+  "train_seed": 13071,
+  "test_seed": 13072,
+  "features": [
+    "risk",
+    "tenure",
+    "recent",
+    "previous",
+    "idle",
+    "decline",
+    "new_member"
+  ],
+  "arms": [
+    "Control",
+    "Guided restart",
+    "Progress check-in"
+  ],
+  "packages": {
+    "python": "3.15.2",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "artifacts": {
+    "experiment.json": "a27552aad9c9d6e459b55123a6696d371364468c2cee5a6174bd02840e68622b",
+    "trial.csv": "ebe685d56a9d93508e18652e536d0712229a6c26ba5fb854862f365f6b3bae61",
+    "uplift.joblib": "8e9b0219f86853b937aa5d9094bda84fd3a677751d957d80cfb416bcc2563a70"
+  }
+}

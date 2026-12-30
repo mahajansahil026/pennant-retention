@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.csv -text
+*.sqlite binary
+*.joblib binary
+*.woff2 binary
+*.mp4 binary
+*.png binary
+*.pdf binary
+# Manifests checksum the original bytes of published reports.
+data/** -text

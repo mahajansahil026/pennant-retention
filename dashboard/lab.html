@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pennant · Model lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f7fc;
+        color: #142039;
+        font:
+          14px/1.5 Inter,
+          "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header > div {
+        width: min(1160px, 94%);
+        margin: auto;
+      }
+      header {
+        background: #141f3b;
+        color: #fff;
+      }
+      .line,
+      header > div,
+      .controls,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      header > div {
+        padding: 19px 0;
+      }
+      header b {
+        font-size: 21px;
+        letter-spacing: -0.6px;
+      }
+      header i {
+        display: inline-block;
+        width: 6px;
+        background: #8e99ff;
+        box-shadow:
+          9px -6px #bfbfff,
+          18px 0 #8283ff;
+        transform: skew(-16deg);
+        height: 16px;
+        margin: 0 29px 0 3px;
+      }
+      header span {
+        color: #cbd6fb;
+        font-size: 13px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 30px;
+        letter-spacing: -1px;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.3px;
+      }
+      p,
+      small,
+      label,
+      th,
+      footer {
+        color: #53617a;
+      }
+      p {
+        margin-top: 5px;
+        font-size: 13px;
+      }
+      .intro {
+        margin: 26px 0 20px;
+      }
+      .card,
+      .stats > div {
+        border: 1px solid #dfe5ef;
+        background: white;
+        box-shadow: 0 2px 6px #17275004;
+        border-radius: 14px;
+        padding: 20px;
+      }
+      select,
+      button {
+        font: inherit;
+        border-radius: 8px;
+        cursor: pointer;
+        color: inherit;
+        background: white;
+        padding: 8px 12px;
+        border: 1px solid #d3dcea;
+        font-weight: 550;
+      }
+      select:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #676be9;
+        outline-offset: 1px;
+      }
+      label {
+        font-size: 12px;
+        font-weight: 600;
+        display: grid;
+        gap: 5px;
+        flex: 1;
+      }
+      select {
+        font-size: 14px;
+        color: #142039;
+        width: 100%;
+      }
+      .controls {
+        padding-block: 14px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin: 16px 0;
+      }
+      .stats strong {
+        display: block;
+        font-size: 27px;
+        letter-spacing: -0.8px;
+        margin: 4px 0;
+      }
+      .stats b {
+        font-weight: 600;
+        color: #53617a;
+        font-size: 13px;
+      }
+      small {
+        display: block;
+        font-size: 12px;
+      }
+      nav {
+        justify-content: start;
+        gap: 6px;
+        margin: 22px 0 14px;
+      }
+      button {
+        font-size: 13px;
+        border-color: transparent;
+        background: transparent;
+        color: #55617c;
+      }
+      button:hover {
+        background: #e3e8ff;
+      }
+      button[aria-pressed="true"] {
+        background: #494dde;
+        color: white;
+      }
+      .tag {
+        border-radius: 7px;
+        padding: 5px 9px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #4143c4;
+        background: #edf0ff;
+        display: inline-block;
+      }
+      .content > section + section {
+        margin-top: 16px;
+      }
+      .table {
+        overflow-x: auto;
+        margin-top: 15px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        white-space: nowrap;
+        text-align: right;
+      }
+      th,
+      td {
+        border-top: 1px solid #e4e8f1;
+        padding: 12px;
+      }
+      th {
+        font-size: 12px;
+        font-weight: 600;
+        background: #f8f9fd;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td:first-child {
+        font-weight: 570;
+      }
+      tr.selected {
+        background: #f0f3ff;
+        color: #373ab2;
+      }
+      tr:hover {
+        background: #edf6ff;
+      }
+      .meter {
+        display: inline-block;
+        vertical-align: middle;
+        width: 99px;
+        margin-right: 10px;
+        height: 7px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, var(--color, #5c65ec) var(--amount), #dde3f1 var(--amount));
+      }
+      .warn {
+        background: #fff0e2;
+        color: #9f471b;
+      }
+      .note {
+        margin-top: 16px;
+        border-left: 3px solid #6565dc;
+        background: #f3f6ff;
+        padding: 12px 14px;
+        color: #303b61;
+      }
+      footer {
+        font-size: 12px;
+        padding: 20px 0 34px;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 740px) {
+        .stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .card,
+        .stats > div {
+          padding: 14px;
+        }
+        .stats strong {
+          font-size: 23px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+        label {
+          min-width: 120px;
+        }
+        .controls {
+          gap: 10px;
+        }
+        nav {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        button {
+          font-size: 12px;
+        }
+        td,
+        th {
+          padding: 10px;
+        }
+        header > div {
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <b><i></i>Pennant &nbsp; / &nbsp; Model lab</b
+        ><span>Historical evaluation · Simulated fitness subscriptions</span>
+      </div>
+    </header>
+    <main>
+      <div class="intro line">
+        <div>
+          <h1>Model performance</h1>
+          <p id="subtitle"></p>
+        </div>
+        <span class="tag" id="freeze"></span>
+      </div>
+      <section id="settings" class="controls card" aria-label="Report settings">
+        <label>Period<select id="period"></select></label>
+        <label id="budgetLabel"
+          >Weekly contacts<select id="limit">
+            <option>25</option>
+            <option>50</option>
+            <option>100</option>
+          </select></label
+        >
+        <label id="segmentLabel"
+          >Subscriber group<select id="segment">
+            <option value="all">All ranked</option>
+            <option value="unseen">Unseen in training</option>
+          </select></label
+        >
+      </section>
+      <div class="stats" id="stats" aria-live="polite"></div>
+      <nav aria-label="Report chapters">
+        <button data-tab="results">Benchmarks</button><button data-tab="calibration">Calibration</button
+        ><button data-tab="drift">Drift monitor</button
+        ><button data-tab="validation">Validation & tuning</button>
+      </nav>
+      <div class="content" id="content"></div>
+      <footer id="footer"></footer>
+    </main>
+    <script type="application/json" id="data">
+      /*EXPERIMENT*/
+    </script>
+    <script>
+      const data = JSON.parse(document.getElementById("data").textContent);
+      const meta = data.manifest;
+      const $ = (id) => document.getElementById(id);
+      const names = {
+        logistic: "Logistic regression",
+        boosted: "Boosted trees",
+        forest: "Random forest",
+        extra_trees: "Extra trees",
+        calibrated: "Calibrated choice",
+        phase5_boosted: "Phase 5 · Boosted",
+        phase5_logistic: "Phase 5 · Logistic",
+        workout_drop: "Workout drop",
+      };
+      const choice = meta.champion;
+      const pc = (v) => (v == null ? "—" : (v * 100).toFixed(1) + "%");
+      const num = (v) => (v == null ? "—" : v.toFixed(4));
+      const bar = (amount, color = "#5c65ec") =>
+        `<span class="meter" style="--color:${color};--amount:${pc(amount)}"></span>`;
+      const tbody = (rows, headers, fn, active = () => false) =>
+        `<div class="table" tabindex="0"><table><thead><tr>${headers.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows
+          .map(
+            (r) =>
+              `<tr class="${active(r) ? "selected" : ""}">${fn(r)
+                .map((x) => `<td>${x}</td>`)
+                .join("")}</tr>`,
+          )
+          .join("")}</tbody></table></div>`;
+      const card = (heading, copy, table, note = "") =>
+        `<section class="card"><h2>${heading}</h2><p>${copy}</p>${table}${note ? `<p class="note">${note}</p>` : ""}</section>`;
+      let tab = "results";
+      const periods = [...new Set(data.scorecard.map((r) => r.period))];
+      $("period").innerHTML = periods
+        .map(
+          (p) =>
+            `<option value="${p}">${p === "September" ? "All September Fridays" : "Sep " + Number(p.slice(-2)) + ", 2026"}</option>`,
+        )
+        .join("");
+      $("subtitle").textContent =
+        `July selection · ${meta.chosen} · ${meta.train_rows} training rows across ${meta.train_members} subscribers`;
+      $("freeze").textContent = "Frozen " + meta.freeze;
+      $("footer").textContent =
+        `Model ${meta.version} · Run ${meta.run_id} · Created ${meta.created.slice(0, 10)} UTC · September was previously examined in the replay. A new time period is needed for a fresh evaluation.`;
+      function render() {
+        const period = $("period").value;
+        const budget = +$("limit").value;
+        const segment = tab === "results" ? $("segment").value : "all";
+        const rows = data.scorecard.filter(
+          (r) => r.period === period && r.segment === segment && r.budget === budget,
+        );
+        const raw = rows.find((r) => r.model === choice);
+        const cal = rows.find((r) => r.model === "calibrated");
+        const signals = data.drift
+          .filter((r) => period === "September" || r.day === period)
+          .sort((a, b) => b.ks - a.ks);
+        const alerts = signals.filter((r) => r.review).length;
+        for (const btn of document.querySelectorAll("nav button"))
+          btn.setAttribute("aria-pressed", btn.dataset.tab === tab);
+        $("settings").style.display = tab === "validation" ? "none" : "flex";
+        for (const id of ["budgetLabel", "segmentLabel"])
+          $(id).style.display = tab === "results" ? "grid" : "none";
+        if (!raw) {
+          $("stats").textContent = "";
+          $("content").innerHTML = card("No subscribers", "Choose another period or group.", "");
+          return;
+        }
+        const win = data.search[0];
+        const stats = {
+          results: [
+            ["Ranked rows", raw.rows, raw.members + " distinct people"],
+            ["Churners found", raw.hits + " / " + raw.positives, raw.unique_hits + " distinct found"],
+            ["Precision", pc(raw.precision), raw.selected + " selected"],
+            ["Recall", pc(raw.recall), "July choice"],
+          ],
+          calibration: [
+            ["Raw Brier", num(raw.brier), "Lower is better"],
+            ["Adjusted Brier", num(cal.brier), "July-only sigmoid"],
+            ["Mean prediction", pc(cal.mean_risk), "After adjustment"],
+            ["Observed churn", pc(raw.positives / raw.rows), raw.rows + " ranked rows"],
+          ],
+          drift: [
+            ["Review flags", alerts, "Across " + signals.length + " checks"],
+            ["Largest gap", pc(signals[0].ks), signals[0].day],
+            ["Observed churn", pc(raw.positives / raw.rows), raw.rows + " rows"],
+            ["Raw Brier", num(raw.brier), "July choice"],
+          ],
+          validation: [
+            ["Configurations", data.search.length, "Four model families"],
+            ["Temporal folds", data.folds.length, "Expanding training history"],
+            ["Validation hits", win.hits + " / " + win.contacts, "25 contacts per Friday"],
+            ["Latest label", meta.last_label, "Before the freeze"],
+          ],
+        };
+        $("stats").innerHTML = stats[tab]
+          .map(([k, v, t]) => `<div><b>${k}</b><strong>${v}</strong><small>${t}</small></div>`)
+          .join("");
+        let html = "";
+        if (tab === "results") {
+          html = card(
+            "September benchmarks",
+            "Highlighted row and summary cards use the July-selected model. Each method ranks the same weekly pool. Budgets above the pool size select everyone.",
+            tbody(
+              rows,
+              [
+                "Model",
+                "Hits",
+                "Selected",
+                "Precision",
+                "Recall",
+                "ROC AUC",
+                "Avg. precision",
+                "Brier",
+                "ECE",
+              ],
+              (r) => [
+                names[r.model],
+                r.hits,
+                r.selected,
+                pc(r.precision),
+                bar(r.recall) + pc(r.recall),
+                num(r.auc),
+                num(r.ap),
+                num(r.brier),
+                pc(r.ece),
+              ],
+              (r) => r.model === choice,
+            ),
+            "Monthly totals count subscriber-weeks. A subscriber can appear on multiple Fridays. The unseen group retains the original ranking cutoff. Probability metrics use every row in the group. Workout drop has no probabilities.",
+          );
+          const weekly = data.scorecard.filter(
+            (r) =>
+              r.segment === segment &&
+              r.budget === budget &&
+              r.model === choice &&
+              r.period !== "September" &&
+              (period === "September" || period === r.period),
+          );
+          html += card(
+            "Weekly stability",
+            "The four 30-day outcome windows overlap.",
+            tbody(
+              weekly,
+              ["Friday", "Ranked", "Cancelled", "Selected", "Found", "Recall", "Brier"],
+              (r) => [
+                r.period,
+                r.rows,
+                r.positives,
+                r.selected,
+                r.hits,
+                bar(r.recall, "#079985") + pc(r.recall),
+                num(r.brier),
+              ],
+            ),
+          );
+        }
+        if (tab === "calibration") {
+          html = card(
+            "Calibration check",
+            "The adjustment was fitted to " +
+              meta.validation_rows +
+              " July predictions made before each outcome. It preserves ranking. Lower Brier and expected calibration error (ECE) are better.",
+            tbody([raw, cal], ["Version", "Mean risk", "Observed", "Brier", "ECE"], (r) => [
+              names[r.model],
+              pc(r.mean_risk),
+              pc(r.positives / r.rows),
+              num(r.brier),
+              pc(r.ece),
+            ]),
+            `The adjustment ${cal.brier > raw.brier ? "increased" : cal.brier < raw.brier ? "reduced" : "did not change"} Brier error in this period. This diagnostic does not replace the frozen model.`,
+          );
+          html += card(
+            "Reliability by score band",
+            "Bands include the lower endpoint. The final band includes 100%. Small samples can produce large gaps.",
+            tbody(
+              data.calibration.filter((r) => r.period === period),
+              ["Model", "Band", "Rows", "Churned", "Predicted", "Observed"],
+              (r) => [
+                names[r.model],
+                Math.round(100 * r.lower) + "–" + Math.round(100 * r.upper) + "%",
+                r.n,
+                r.hits,
+                pc(r.predicted),
+                r.n ? bar(r.hits / r.n, "#079985") + pc(r.hits / r.n) : "—",
+              ],
+            ),
+          );
+        }
+        if (tab === "drift") {
+          html = card(
+            "Distribution changes",
+            "Each gap is the largest absolute difference between two cumulative distributions (KS). Features use the training history. Raw model scores use July time-forward predictions.",
+            tbody(
+              signals,
+              ["Signal", "Friday", "Reference mean", "Current mean", "KS gap", "Review"],
+              (r) => [
+                r.signal.replaceAll("_", " "),
+                r.day,
+                num(r.reference_mean),
+                num(r.current_mean),
+                bar(r.ks, r.review ? "#cd721a" : "#079985") + pc(r.ks),
+                r.review ? '<span class="tag warn">Review</span>' : "—",
+              ],
+            ),
+            "A 20 percentage point gap triggers a review. This is a monitoring heuristic. Small cohorts, repeated people and different fold models can all contribute to variation.",
+          );
+        }
+        if (tab === "validation") {
+          html = card(
+            "Time-based validation",
+            "Training labels must end strictly before the scoring Friday. Returning subscribers can appear again after an earlier label has matured.",
+            tbody(
+              data.folds,
+              [
+                "Friday",
+                "Train rows",
+                "Last training label",
+                "Validation",
+                "Returning",
+                "Churners",
+                "Found",
+                "Brier",
+              ],
+              (r) => [
+                r.day,
+                r.training,
+                r.last_training_label,
+                r.validation,
+                r.returning,
+                r.positives,
+                r.hits,
+                num(r.brier),
+              ],
+            ),
+            "July outcomes serve model selection and calibration. These folds are development results. No August or September snapshot entered fitting.",
+          );
+          html += card(
+            "Hyperparameter search",
+            "Sorted by total hits at 25, then by lower pooled Brier error. Each highlighted candidate leads its family. The final tie-break is the fixed grid order.",
+            tbody(
+              data.search,
+              ["Family", "Inputs", "Parameter", "Value", "Hits", "Brier"],
+              (r) => [names[r.family], r.features, r.parameter, r.value, r.hits, num(r.brier)],
+              (r) => r.winner,
+            ),
+          );
+        }
+        $("content").innerHTML = html;
+      }
+      document.querySelectorAll("select").forEach((el) => (el.onchange = render));
+      document.querySelectorAll("nav button").forEach(
+        (el) =>
+          (el.onclick = () => {
+            tab = el.dataset.tab;
+            render();
+          }),
+      );
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,250 @@
+[hidden] {
+  display: none !important;
+}
+.actions .primary {
+  margin: 0;
+}
+.ribbon {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 24px;
+  background: linear-gradient(115deg, #131e3e, #293677 75%, #41448d);
+  padding: 25px 30px;
+  color: white;
+  border-radius: 17px;
+}
+.ribbon div {
+  display: grid;
+  gap: 5px;
+}
+.ribbon small {
+  color: #d5ddff;
+  font-size: 13px;
+}
+.ribbon strong,
+.ribbon code {
+  font-size: 16px;
+  align-self: center;
+}
+#worker {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#worker:before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #52dfb5;
+  box-shadow: 0 0 0 5px #50e7be24;
+}
+#worker.warn:before {
+  background: #ffc874;
+}
+.switch {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #dce0ef;
+  margin: 14px 0 18px;
+}
+.switch button {
+  border: none;
+  border-radius: 0;
+  padding: 12px 0;
+  background: none;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+}
+.switch button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+#tiles {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#tiles article {
+  display: grid;
+  gap: 4px;
+  padding: 18px 22px;
+}
+#tiles span {
+  font-weight: 600;
+  color: var(--muted);
+}
+#tiles strong {
+  font-size: 28px;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+#tiles small {
+  font-size: 12px;
+}
+#progress {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 34px;
+}
+#progress > div + div {
+  flex: 1;
+}
+#progress .row {
+  padding: 9px 0;
+}
+.ring {
+  width: 116px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 650;
+  background:
+    radial-gradient(circle, var(--card) 56%, transparent 58%), conic-gradient(var(--purple) var(--fill), var(--line) 0);
+}
+#bars {
+  display: flex;
+  gap: 2%;
+  height: 136px;
+  margin: 14px 0;
+  background: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 25%);
+}
+#bars button {
+  display: flex;
+  align-items: end;
+  background: none;
+  padding: 0;
+  border: none;
+  flex: 1;
+  height: 100%;
+}
+#bars i {
+  display: block;
+  width: 100%;
+  background: linear-gradient(#8185fa, #4c50dc);
+  border-radius: 4px 4px 0 0;
+}
+#bars .empty {
+  background: var(--line);
+}
+#bars button:hover i,
+#bars button:focus i {
+  background: #373bbf;
+}
+#signals summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  text-transform: capitalize;
+  color: var(--ink);
+}
+#signals i {
+  height: 5px;
+  background: var(--purple);
+  border-radius: 4px;
+}
+#signals .high {
+  background: #b52b59;
+}
+.incident {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#alerts,
+#comparison,
+#history {
+  margin-top: 15px;
+}
+#comparison button,
+#alerts button,
+#restore button {
+  margin: 14px 8px 0 0;
+  font-size: 13px;
+}
+#comparison button:first-of-type {
+  background: #4647ca;
+  color: white;
+}
+#alerts button {
+  display: block;
+}
+#simulation,
+.emptyState {
+  padding: 16px;
+  margin: 14px 0;
+  background: var(--pale);
+  color: var(--blue);
+  border-radius: 12px;
+}
+#simulation button {
+  margin-left: 8px;
+}
+#notice:not(:empty) {
+  padding-bottom: 14px;
+  color: var(--muted);
+}
+.foot {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 13px;
+}
+@media (max-width: 970px) {
+  .ribbon,
+  #tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #progress {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 18px;
+  }
+  .ring {
+    margin: auto;
+    width: 90px;
+  }
+  .intro {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 560px) {
+  #tiles {
+    gap: 10px;
+  }
+  #tiles article {
+    padding: 12px;
+  }
+  #tiles strong {
+    font-size: 21px;
+  }
+  .switch {
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .switch button {
+    font-size: 12px;
+  }
+  .ribbon {
+    padding: 17px;
+    gap: 15px 8px;
+  }
+  .ribbon strong,
+  .ribbon code,
+  .ribbon small {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .actions button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+}

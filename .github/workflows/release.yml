@@ -1,0 +1,81 @@
+name: Verify and release
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Choose an operation on main
+        type: choice
+        options: [verify, release, rollback]
+        default: verify
+        required: true
+      rollback_id:
+        description: Previous Render deployment ID for rollback
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    if: inputs.operation != 'rollback'
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - run: "python -m pip install --only-binary=:all: -r requirements-production.txt"
+      - run: python -m pip check
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1 axe-core@4.14.1
+      - name: Rebuild models twice and run Python and Edge tests
+        run: python -B -W error verify_project.py --repeat 2
+
+  container:
+    if: inputs.operation != 'rollback'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B container_checks.py
+      - name: Migrate and exercise PostgreSQL failover
+        run: python3 -B scale_checks.py
+
+  production:
+    needs: [rebuild, container]
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.operation == 'rollback') ||
+       (needs.rebuild.result == 'success' && needs.container.result == 'success' &&
+        (inputs.operation == 'release' || (github.event_name == 'push' && vars.PENNANT_AUTO_DEPLOY == 'true'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    environment: production
+    concurrency:
+      group: pennant-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reject a superseded automatic release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Deploy tested commit or restore a previous release
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ vars.RENDER_SERVICE_ID }}
+          PENNANT_URL: ${{ vars.PENNANT_URL }}
+          ROLLBACK_ID: ${{ inputs.rollback_id }}
+          TASK: ${{ inputs.operation == 'rollback' && 'rollback' || 'release' }}
+        run: python3 -B deploy.py "$TASK"

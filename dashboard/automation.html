@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pennant · Decision studio</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/delivery.css"><link rel="stylesheet" href="/automation.css">
+<script defer src="/automation.js"></script></head><body>
+
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Retention automation &nbsp; / &nbsp; Synthetic trial</div>
+<h1>Decision studio</h1><p>Choose who to contact, which action to take and when to hold back.</p></div>
+<div class="actions"><button id="reset">Reset</button><button class="primary" id="edit" disabled>Adjust policy</button></div></div>
+<div id="error" role="alert" hidden></div><div id="busy" role="status">Preparing policy estimates…</div>
+<div id="app" hidden>
+<div class="tabs" role="group" aria-label="Decision views">
+<button data-view="overview">Overview</button><button data-view="recommendations">Next best action</button>
+<button data-view="trial">Trial evidence</button><button data-view="approval">Approvals</button><button data-view="monitor">Monitoring</button>
+</div>
+<div id="assumptions"></div>
+<div id="overview">
+<div id="metrics"></div>
+<div class="split">
+<section class="card"><div class="line"><h2>Net value by capacity</h2><select id="measure" aria-label="Chart measure"><option value="estimate">Holdout estimate</option><option value="forecast">Model forecast</option></select></div>
+<p id="legend"></p><div id="plot"></div>
+<div id="readout" role="status"></div>
+<div class="line explore"><label for="cap">Contact limit <strong id="capLabel"></strong></label><button id="applyCap">Apply limit</button></div>
+<input type="range" id="cap" min="0" max="6000" step="1">
+</section>
+<section class="card"><h2>Action mix</h2><p>6,000 evaluation members</p><div id="ring"><div><strong id="ratio"></strong>selected</div></div><div id="mix"></div></section></div>
+<section class="card insights"><div class="line"><h2>Executive insights</h2><button id="brief">Save summary ↓</button></div><div id="insights"></div></section>
+</div>
+<div id="recommendations" hidden>
+<div class="split">
+<section class="card"><h2>Decision list</h2><p>Ranked by estimated value after cost and uncertainty.</p>
+<div class="tools"><input id="search" maxlength="6" aria-label="Find a synthetic member" placeholder="Find ID, e.g. E00825"><select id="group" aria-label="Filter actions"><option value="all">All actions</option><option value="restart">Guided restart</option><option value="checkin">Progress check-in</option><option value="hold">No contact</option></select></div>
+<div class="scroll" role="region" aria-label="Decision list" tabindex="0"><table><thead><tr><th>Member</th><th>Risk</th><th>Decision</th><th>Adjusted net</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="line pager"><button id="prev">Previous</button><span id="total" role="status"></span><button id="next">Next</button></div></section>
+<section class="card" id="detail" aria-live="polite"></section></div></div>
+<div id="trial" hidden>
+<section class="card"><h2>Policy comparison</h2><p>Each estimate uses the same held-out members and a no-contact reference. Risk-first takes the same number of highest-risk members and uses their best permitted action.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Policy comparison"><table><thead><tr><th>Policy</th><th>Contacts</th><th>Spend</th><th>Forecast net</th><th>Estimated net</th><th>95% interval</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p id="paired"></p></section>
+<section class="card"><h2>Evidence by recommended action</h2>
+<p>Among the selected members, matched assignments received the recommended action in the original trial. Controls received no outreach. Each proposed action requires at least 30 of each for simulation approval.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Evidence by action"><table><thead><tr><th>Recommendation</th><th>Selected</th><th>Matched</th><th>Controls</th><th>Estimated net</th><th>95% interval</th></tr></thead><tbody id="support"></tbody></table></div></section>
+<section class="card"><h2>Adaptive learning</h2><p>Three nested, balanced batches of training data. Changes count members whose action changed since the previous fit, including switches to no contact.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Batch evaluation"><table><thead><tr><th>Training size</th><th>Changed</th><th>Contacts</th><th>Estimated net</th><th>95% interval</th></tr></thead><tbody id="stages"></tbody></table></div></section>
+<section class="card"><h2>Randomized trial results</h2><p>Observed 30-day retention in the evaluation cohort. Intervals cover both comparisons against control with a Bonferroni adjustment. Lower Brier scores indicate better probability estimates.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Randomized trial results"><table><thead><tr><th>Assigned action</th><th>Members</th><th>Retention</th><th>Lift</th><th>Interval</th><th>Brier</th></tr></thead><tbody id="arms"></tbody></table></div><a href="/experiments">Explore the original trial →</a></section>
+</div>
+<div id="approval" hidden>
+<div class="split"><section class="card"><div class="line"><h2>Policy review</h2><button class="refresh">Refresh</button></div>
+<p id="policyId"></p><div id="evidence"></div>
+<div id="workflow"></div>
+<p>Approval creates a simulated queue. A second account must review each proposal. Pausing blocks downloads. Retirement removes the queue and keeps the history.</p>
+{% if user.role == "operator" %}<hr><h3>Isolated rehearsal</h3><p>Run the full workflow with temporary accounts. All rehearsal records are discarded.</p><button id="rehearse">Run rehearsal</button><div id="steps" role="status"></div>{% endif %}
+</section><section class="card"><h2>Decision history</h2><p>Most recent 30 events for this trial release.</p><div id="history"></div></section></div></div>
+<div id="monitor" hidden><div class="split">
+<section class="card"><div class="line"><h2>Automatic retraining</h2><button class="refresh">Refresh</button></div><p>The live churn model uses verified subscription outcomes. The synthetic trial is isolated from this service.</p>
+<div id="gates"></div><p>Every 15 seconds the worker checks for mature labels, drift and incidents. A new fit starts in shadow mode when every threshold is met and no review is outstanding.</p></section>
+<section class="card"><h2>Live model</h2><div id="live"></div><p>Promotion requires operator approval after prospective evaluation.</p><a href="/live">Inspect live model and incidents →</a></section></div></div>
+<details class="card"><summary>How decisions are calculated</summary>
+<p>Three logistic models learn retention under control, guided restart and progress check-in. Only training records enter the models. Predicted uplift is an action’s retention probability minus control. An uncertainty penalty subtracts zero, one or two approximate standard errors of that difference before applying retained value and subtracting the action cost.</p>
+<p>Each member receives at most one action with positive adjusted value, subject to capacity. The forecast uses unadjusted uplift for that list. The holdout uses a doubly robust estimate with known one-third assignment probability. The 95% intervals use approximate sampling errors for a fixed policy. Exploring multiple policies on the same holdout makes results exploratory.</p>
+<p>These are synthetic observations and illustrative values. There is no external outreach. Validate on a fresh randomized trial with consent and measured contribution before considering operational use.</p></details>
+</div>
+<dialog id="drawer" aria-labelledby="title"><form id="inputs"><h2 id="title">Policy settings</h2><p>Choose the limits for this simulation.</p>
+<div id="parameters"></div><label>Available actions<select id="mode"><option value="both">Both actions</option><option value="restart">Guided restart only</option><option value="checkin">Progress check-in only</option></select></label>
+<label>Uncertainty penalty<select id="caution"><option value="0">None</option><option value="1">1 standard error</option><option value="2">2 standard errors</option></select></label>
+<div class="actions"><button id="cancel" type="button">Cancel</button><button class="primary">Recalculate</button></div></form></dialog>
+</main></body></html>

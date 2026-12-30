@@ -1,0 +1,54 @@
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const { chromium } = require("playwright-core");
+
+test("Profile history, explanations, contact decisions and hidden outcomes", async (t) => {
+  const browser = await chromium.launch({ channel: "msedge" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({
+    baseURL: process.env.PENNANT_TEST_URL || "http://127.0.0.1:8501",
+  });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/#subscribers/2026-09-25/10033");
+  await page.waitForSelector(".trend");
+  assert.equal(await page.locator("[data-week]").count(), 4);
+  assert.equal(await page.locator("[data-activity]").count(), 8);
+  assert.equal(await page.locator(".profileStats .tag").innerText(), "Selected");
+  assert.equal(await page.locator(".driver").count(), 3);
+  await page.click("#reveal");
+  await page.waitForSelector(".profileStats .correct");
+  assert.equal(await page.innerText(".profileStats .tag"), "Churner found");
+  await page.click("[data-decision=baseline]");
+  assert.equal(await page.innerText(".profileStats .tag"), "Missed churner");
+  await page.click("#include");
+  assert.equal(await page.inputValue("#budget"), "44");
+  assert.equal(await page.innerText(".profileStats .tag"), "Churner found");
+  await page.click("[data-week='2026-09-04']");
+  assert.equal(await page.locator("[data-week]").count(), 1);
+  assert.equal(await page.locator("[data-activity]").count(), 5);
+  assert.equal(await page.innerText("#reveal"), "Reveal next 30 days");
+  assert.equal(await page.locator(".profileStats .correct,.profileStats .incorrect").count(), 0);
+  await page.click("[data-decision=logistic]");
+  assert.equal(await page.locator(".driver").count(), 3);
+  await page.click("#nextMember");
+  await page.click("#previousMember");
+  assert.equal(await page.inputValue("#subscriber"), "10033");
+  await page.selectOption("#model", "boosted");
+  await page.click("#reveal");
+  await page.click("#filters button:text('False alarms')");
+  await page.click("tbody tr:first-child a");
+  await page.waitForSelector(".profileStats .incorrect");
+  assert.equal(await page.innerText(".profileStats .tag"), "False alarm");
+  await page.click("#reveal");
+  await page.click("#budgetTab");
+  await page.waitForSelector(".curve");
+  await page.click("#inspect");
+  const id = await page.innerText("tbody tr:first-child a");
+  await page.click("tbody tr:first-child a");
+  await page.waitForSelector("#subscriber");
+  assert.equal(await page.inputValue("#subscriber"), id);
+  assert.equal(await page.innerText(".profileStats .tag"), "Outside list");
+  assert.deepEqual(errors, []);
+});

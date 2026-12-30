@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pennant · Retention experiments</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="strategy.css" />
+    <link rel="stylesheet" href="experiments.css" />
+    <script defer src="trial_math.js"></script>
+    <script defer src="experiments.js"></script>
+  </head>
+  <body>
+    <div id="pageTools">
+      <button id="guide" aria-label="Methods" title="Methods"><i data-icon="book-open"></i></button>
+    </div>
+    <nav id="moduleTabs" aria-label="Experiment views">
+      <button data-page="campaigns" aria-pressed="true"><i data-icon="activity"></i>Campaigns</button>
+      <button data-page="uplift" aria-pressed="false">
+        <i data-icon="chart-column"></i>Uplift analysis
+      </button>
+      <button data-page="optimize" aria-pressed="false">
+        <i data-icon="target"></i>Strategy optimizer
+      </button>
+      <button data-page="design" aria-pressed="false"><i data-icon="users"></i>Design a test</button>
+    </nav>
+    <main class="wrap">
+      <div id="loading" role="status" class="card">
+        Loading experiment records…
+        <div class="skeleton"></div>
+      </div>
+      <div id="workspace" hidden>
+        <div class="intro">
+          <div>
+            <h1 tabindex="-1"></h1>
+            <p id="subtitle"></p>
+          </div>
+          <button id="download" class="primary"></button>
+        </div>
+        <div id="sim">
+          <section id="filtersPanel" class="card panel">
+            <label
+              >Campaign<select id="arm">
+                <option value="1">Guided restart</option>
+                <option value="2">Progress check-in</option>
+              </select></label
+            >
+            <div id="dayPanel">
+              <div class="line">
+                <label for="day">Follow-up day</label><output for="day" id="dayLabel"></output>
+              </div>
+              <input id="day" type="range" min="0" max="30" value="30" />
+            </div>
+            <div id="capPanel" hidden>
+              <div class="line">
+                <label for="cap">Contact limit</label><output id="capLabel" for="cap"></output>
+              </div>
+              <input id="cap" type="range" min="0" max="6000" step="100" value="1500" />
+            </div>
+            <label id="rankPanel" hidden
+              >Group by<select id="bins">
+                <option value="5">Uplift quintiles</option>
+                <option value="10">Uplift deciles</option>
+              </select></label
+            >
+            <div class="sample"><small>Evaluation trial</small><b>6,000 participants</b></div>
+          </section>
+          <details class="card moneyInputs" id="economics">
+            <summary>Revenue & cost assumptions <span id="summary"></span></summary>
+            <div class="costFields">
+              <label
+                >Revenue per save (£)<input
+                  id="value"
+                  type="number"
+                  min="0"
+                  max="10000"
+                  step="0.01"
+                  value="120"
+              /></label>
+              <label
+                >Guided restart cost (£)<input
+                  id="restart"
+                  type="number"
+                  min="0"
+                  max="1000"
+                  step="0.01"
+                  value="3"
+              /></label>
+              <label
+                >Progress check-in cost (£)<input
+                  id="checkin"
+                  type="number"
+                  min="0"
+                  max="1000"
+                  step="0.01"
+                  value="1.5"
+              /></label>
+              <button id="resetCosts">Reset</button>
+            </div>
+            <p>
+              Illustrative revenue per additional retained subscriber and cost per assignment. Other costs
+              are excluded.
+            </p>
+          </details>
+        </div>
+        <div id="setup" hidden>
+          <section class="card panel">
+            <h2>Randomize a replay cohort</h2>
+            <p>
+              Use one snapshot and one assignment per subscriber. This local exercise sends no messages. It
+              has no connection to the simulated trial results.
+            </p>
+            <form id="designForm">
+              <label>Snapshot<select id="snapshot"></select></label>
+              <label
+                >Test campaign<select id="campaign">
+                  <option value="1">Guided restart</option>
+                  <option value="2">Progress check-in</option>
+                </select></label
+              >
+              <label
+                >Control share<select id="share">
+                  <option value="50">50%</option>
+                  <option value="30">30%</option>
+                  <option value="20">20%</option>
+                </select></label
+              >
+              <label
+                >Assignment seed<input
+                  required
+                  type="number"
+                  id="seed"
+                  min="1"
+                  max="999999"
+                  step="1"
+                  value="1307"
+              /></label>
+              <button class="primary" id="lock">Lock assignments</button>
+            </form>
+            <div id="locked" hidden>
+              <div class="line">
+                <b id="planName"></b><button id="clearPlan" class="textAction">Clear test</button>
+              </div>
+              <p>
+                Stored only in this browser. Export the assignment CSV and fill retained_30d after full
+                follow-up. Use 1 for retained, 0 for cancelled and blank for pending.
+              </p>
+              <label id="importLabel"
+                >Import completed rows<input type="file" accept=".csv,text/csv" id="upload"
+              /></label>
+            </div>
+            <div id="message" role="status"></div>
+            <details id="power">
+              <summary>Sample size calculator <span id="powerLabel" aria-live="polite"></span></summary>
+              <div class="costFields">
+                <label
+                  >Control retention (%)<input
+                    id="baseline"
+                    type="number"
+                    min="1"
+                    max="98"
+                    step="1"
+                    value="80"
+                    required
+                /></label>
+                <label
+                  >Target lift (pp)<input
+                    id="targetLift"
+                    type="number"
+                    min="1"
+                    max="98"
+                    step="1"
+                    value="5"
+                    required
+                /></label>
+                <p id="armSizes"></p>
+              </div>
+              <p>
+                Approximate group sizes for 80% power at a two-sided 5% significance level. Assumes
+                independent subscribers, the selected control share and complete follow-up. Changing these
+                assumptions leaves assignments unchanged.
+              </p>
+            </details>
+          </section>
+        </div>
+        <div id="results"></div>
+        <footer><span id="version"></span><a href="/">Replay dashboard</a></footer>
+      </div>
+    </main>
+    <dialog id="methods" aria-labelledby="guideTitle">
+      <div class="line">
+        <h2 id="guideTitle">Experiment methods</h2>
+        <button id="close" aria-label="Close methods"><i data-icon="x"></i></button>
+      </div>
+      <h3>Simulated data</h3>
+      <p>
+        The replay dataset contains no campaign assignments. A separate simulator generates workout
+        histories, computes pre-contact risk with the frozen July choice and randomizes people equally into
+        no contact, guided restart and progress check-in. Response patterns are assumed. All demo results
+        describe this simulation only.
+      </p>
+      <h3>Campaigns</h3>
+      <p>
+        Retention counts people still subscribed at the selected day in their originally assigned group. The
+        primary endpoint is day 30. Lift is treatment retention minus control retention in percentage
+        points. Incremental saves equal lift times treatment size. Incremental revenue equals estimated
+        saves times the revenue assumption. Net value subtracts campaign spend.
+      </p>
+      <h3>Evidence</h3>
+      <p>
+        At day 30 the two comparisons use two-sided pooled proportion tests with Bonferroni-adjusted
+        p-values and Newcombe intervals from Wilson bounds at 97.5% per comparison, targeting 95% family
+        coverage. An effect is marked clear only when the adjusted p-value is below 0.05 and the interval
+        excludes zero. The separate single A/B planner uses 95% intervals. Small expected cell counts
+        suppress p-values.
+      </p>
+      <h3>Uplift</h3>
+      <p>
+        Three logistic models are fitted separately on 12,000 randomized training participants using
+        pre-contact features. Predicted uplift subtracts the control model’s retention probability from the
+        treatment prediction. The 6,000 evaluation participants are independent. Group comparisons are
+        exploratory and cannot identify an individual’s causal effect.
+      </p>
+      <h3>Strategy estimates</h3>
+      <p>
+        Targeting uses predictions and assumed costs only. The evaluation estimate adds the assigned arm’s
+        residual divided by its assignment probability and subtracts the equivalent control correction. Each
+        probability is one third. This doubly robust estimate can be noisy. Costs and budgets chosen after
+        exploring results need fresh evaluation.
+      </p>
+      <h3>Local test</h3>
+      <p>
+        The planner shuffles replay IDs with a seeded Fisher–Yates algorithm. The nearest whole number of
+        control slots is reserved. The entire cohort must have complete follow-up for the final estimate.
+        Outcomes remain separate from the demo. Treat this as a small planning exercise.
+      </p>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="clearTitle">
+      <h2 id="clearTitle">Clear this local test?</h2>
+      <p>
+        This removes the assignments and imported outcomes from this browser. Export the CSV first if you
+        need a copy.
+      </p>
+      <div class="line"><button id="cancel">Cancel</button><button id="erase">Clear test</button></div>
+    </dialog>
+  </body>
+</html>

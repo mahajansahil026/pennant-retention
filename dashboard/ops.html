@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pennant · ML operations</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="strategy.css" />
+    <link rel="stylesheet" href="experiments.css" />
+    <link rel="stylesheet" href="ops.css" />
+    <script defer src="ops.js"></script>
+  </head>
+  <body>
+    <div id="pageTools">
+      <button id="status" data-go="service" title="View current service checks">Checking</button>
+      <button id="refresh" aria-label="Refresh data" title="Refresh data">
+        <i data-icon="rotate-ccw"></i>
+      </button>
+      <button id="guide" aria-label="Methods" title="Methods"><i data-icon="book-open"></i></button>
+    </div>
+    <nav id="moduleTabs" aria-label="ML operations">
+      <button data-page="monitor"><i data-icon="activity"></i>Overview</button>
+      <button data-page="drift"><i data-icon="scan-line"></i>Drift analysis</button>
+      <button data-page="registry"><i data-icon="layers"></i>Model registry</button>
+      <button data-page="service"><i data-icon="database"></i>Prediction API</button>
+      <button data-page="policy"><i data-icon="target"></i>Policy validation</button>
+      <button data-page="audit"><i data-icon="history"></i>Audit log</button>
+    </nav>
+    <main class="wrap">
+      <div id="loading" class="card" role="status">
+        Checking the local release…
+        <div class="skeleton"></div>
+      </div>
+      <div id="workspace" hidden>
+        <div class="intro">
+          <div>
+            <h1></h1>
+            <p id="subtitle"></p>
+          </div>
+          <button class="primary" id="download"><i data-icon="download"></i>Export CSV</button>
+        </div>
+        <section class="card opsBar" id="controls">
+          <div>
+            <i data-icon="layers"></i>
+            <div><small>Serving model</small><b id="model"></b></div>
+          </div>
+          <div><small>Frozen version</small><code id="version"></code></div>
+          <label>Replay snapshot<select id="week"></select></label>
+          <div><small>30-day labels complete</small><b id="maturity"></b></div>
+        </section>
+        <div id="message" role="status"></div>
+        <div id="results"></div>
+        <footer><span id="updated"></span><a href="/experiments">Experiment lab</a></footer>
+      </div>
+    </main>
+    <dialog id="methods" aria-labelledby="methodTitle">
+      <div class="line">
+        <h2 id="methodTitle">Monitoring methods</h2>
+        <button id="close" aria-label="Close methods"><i data-icon="x"></i></button>
+      </div>
+      <h3>Historical performance</h3>
+      <p>
+        September performance uses outcomes available 30 days after each snapshot. July forward validation
+        sets the reference. The champion was selected on July results, so this comparison can be optimistic.
+        Weekly cohorts overlap. Small changes can move the metrics substantially.
+      </p>
+      <h3>Drift thresholds</h3>
+      <p>
+        The population stability index (PSI) compares each week to the training snapshots, including scores
+        from the same frozen model. We use reference quintiles, merge tied cuts and add half a count per
+        bin. Watch begins at 0.10 and high at 0.25. These are review thresholds, not statistical tests.
+      </p>
+      <h3>Degradation alerts</h3>
+      <p>
+        Higher Brier loss by 0.02 or a drop of 15 percentage points in recall at 25 triggers review. Recall
+        is the fraction of churners in the first 25 ranked subscribers. Brier loss averages squared
+        probability errors. Acknowledging an alert records the review and preserves the measurement.
+      </p>
+      <h3>Model versions</h3>
+      <p>
+        Every startup checks stored shadow fits and rebuilds missing or damaged artifacts. Each fit uses the
+        frozen winning configuration on outcomes ending strictly before its snapshot. The model registry
+        also compares four frozen models on identical rows. Promotion requires a separate decision on fresh
+        data.
+      </p>
+      <h3>Policy evaluation</h3>
+      <p>
+        The default allocation was fixed before drawing 6,000 new synthetic participants. Estimates adjust
+        predictions for the observed outcome of each randomized arm with probability one third. Approximate,
+        unadjusted 95% intervals use paired contributions within assignment groups. They omit uncertainty in
+        model training and simulation assumptions.
+      </p>
+      <h3>Service checks</h3>
+      <p>
+        Runtime checks reflect this local process. Latency covers the last 100 successful scores, including
+        input and release checks and excluding network time. The audit log stores versions and timing
+        without individual workout histories.
+      </p>
+    </dialog>
+  </body>
+</html>

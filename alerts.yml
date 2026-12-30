@@ -1,0 +1,21 @@
+groups:
+  - name: pennant
+    rules:
+      - alert: PennantBackgroundWorkerDelayed
+        expr: pennant_worker_age_seconds > 60 or pennant_worker_age_seconds < 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: Check Pennant maintenance logs and database access
+      - alert: PennantIncidentOpen
+        expr: pennant_open_incidents > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Inspect the incident queue in Live AI
+      - alert: PennantScrapeFailed
+        expr: up{job="pennant"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: Check the metrics endpoint and monitoring credentials

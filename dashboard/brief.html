@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pennant · Executive brief · {{ r.scenario.day }}</title>
+<style>
+*{box-sizing:border-box}body{max-width:900px;margin:32px auto;padding:0 24px;color:#15213c;font:15px/1.6 system-ui,sans-serif}
+header{border-top:6px solid #4c4ed4;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{color:#373ac0}h1,h2{line-height:1.2;letter-spacing:-.5px}
+h1{font-size:34px}h2{font-size:20px;margin:25px 0 10px}p{margin:6px 0}small{color:#495973}section{page-break-inside:avoid}
+aside{padding:16px;border-left:4px solid #4c4ed4;background:#f2f3fc;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:7px 2px;border-bottom:1px solid #dce2ed}th:first-child,td:first-child{text-align:left}
+footer{margin-top:20px;padding-top:12px;border-top:2px solid #dce2ed;overflow-wrap:anywhere} @media print{body{font-size:11pt;margin:0}table{font-size:10pt}h1{font-size:21pt}}
+</style></head><body>
+{% set s=r.scenario %}{% set a=r.stats %}
+<header><b>Pennant / Executive intelligence</b><small>Generated {{r.created}}</small></header>
+<h1>Retention decision brief</h1>
+<p>Historical replay · {{s.day}} · Plan {{s.plan}} · Channel {{s.channel}} · Region {{s.region}}</p>
+<aside>{% for line in r.brief %}<p>{{line}}</p>{% endfor %}</aside>
+<p>Across {{r.replicates}} subscriber resamples, the 5th to 95th percentile of modeled exposure spans {{ money(a.band[0]) }} to {{money(a.band[1])}}. This range covers refitting variability only.</p>
+<section><h2>Planning assumptions</h2>
+<p>Monthly plan {{money(s.monthly)}} and annual plan {{money(s.annual)}} per 30-day period, {{s.margin}}% contribution margin, {{s.discount}}% annual discount rate and {{s.horizon}} renewal periods. Risk adjustment {{s.stress}}%. Up to {{s.capacity}} contacts at {{money(s.cost)}} each with {{s.effect}}% relative reduction in first-period churn.</p>
+<small>Fictional subscribers. Prices and response rates are illustrative. Long-term projections assume a constant 30-day churn probability. The model has no observed billing or campaign outcomes.</small></section>
+<section><h2>Renewal revenue scenario</h2>
+<table><thead><tr><th>Period</th><th>Baseline</th><th>With outreach</th><th>Difference</th></tr></thead><tbody>
+{% for m in r.curve %}<tr><td>{{m.month}}</td><td>{{money(m.baseline)}}</td><td>{{money(m.planned)}}</td><td>{{money(m.planned-m.baseline)}}</td></tr>{% endfor %}</tbody></table></section>
+<section><h2>Selection review</h2>
+<table><thead><tr><th>Grouping</th><th>Groups</th><th>Selection gap</th><th>Limited samples</th></tr></thead><tbody>
+{% for key,v in r.groups.items() %}<tr><td>{{key|title}}</td><td>{{v.groups|length}}</td><td>{{'%.1f pp'|format(v.gap*100) if v.gap is not none else '—'}}</td><td>{{v.groups|selectattr('limited')|list|length}}</td></tr>{% endfor %}</tbody></table>
+<small>A group with fewer than 20 people or fewer than five of either outcome has limited evidence. These operational groups cannot establish demographic fairness.</small></section>
+{% if r.operational is defined %}<section><h2>Live operations at generation time</h2><p>Serving version {{r.operational.version}} · {{r.operational.stats.scores}} event scores · {{r.operational.stats.labeled}} verified outcomes · {{r.operational.open}} open incidents</p><small>Live counts are separate from the September replay above.</small></section>{% endif %}
+<footer><small>Frozen model {{r.model}} · {{r.version}} · Run {{r.run}} · Policy {{r.policy}} · Scenario {{r.id}}</small></footer>
+</body></html>

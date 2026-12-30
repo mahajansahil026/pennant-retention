@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/delivery.css"><link rel="stylesheet" href="/command.css">
+<title>Pennant · Campaign command</title>
+<script defer src="/command.js"></script></head><body>
+
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Enterprise AI &nbsp; / &nbsp; Orchestration</div><h1>Campaign command</h1><p>Manage consent, adaptive experiments and 30-day outcomes.</p></div>
+<div class="actions"><button id="refresh">Refresh</button><button class="primary" id="configure" disabled>Configure run</button></div></div>
+<div id="error" role="alert" hidden></div><div id="busy" role="status">Loading campaign…</div>
+<div id="app" hidden>
+<div class="line selector"><div class="toggle" role="group" aria-label="Campaign source"><button id="demo">Rehearsal</button><button id="saved">Approved campaign</button></div>
+<div id="description"></div></div>
+<div id="notice"></div>
+<div class="views" role="group" aria-label="Command views"><button data-page="overview">Overview</button><button data-page="experiment">Experiment</button><button data-page="members">Consent &amp; feedback</button><button data-page="investigate">Investigations</button><button data-page="governance">Governance</button></div>
+<div id="scope"></div>
+<div id="overview">
+<div id="cards"></div>
+<div class="layout">
+<section class="card"><div class="line"><h2>Retention by wave</h2><select id="metric" aria-label="Wave chart metric"><option value="retention">30-day retention</option><option value="spend">Contact spend</option><option value="net">Estimated net</option></select></div>
+<div id="legend"></div><div id="chart"></div><div id="waveButtons" role="group" aria-label="Inspect a wave"></div>
+<div id="waveReading" role="status"></div></section>
+<section class="card"><div class="line"><h2>Campaign health</h2><span id="health"></span></div><div id="funnel"></div>
+<div id="nextStep"></div><button id="investigateBtn">Investigate results →</button></section></div>
+<section class="card"><div class="line"><h2>Workflow</h2><button id="download">Save brief ↓</button></div><div id="pipeline"></div><p id="conclusion"></p></section>
+</div>
+<div id="experiment" hidden>
+<section class="card"><div class="line"><h2>Contextual bandit</h2><strong id="explore"></strong></div>
+<p>Each eligible member receives the approved action or joins the no-contact group. Only completed waves update the model.</p>
+<div class="scroll" role="region" aria-label="Bandit groups" tabindex="0"><table><thead><tr><th>Context</th><th>Approved action</th><th>Mean contact chance</th><th>Contacted</th><th>Control</th><th>Retained · contacted</th><th>Retained · control</th></tr></thead><tbody id="contexts"></tbody></table></div>
+<p>These observed rates are descriptive. Assignment probabilities vary across members. A dash means no observations in that group.</p></section>
+<section class="card"><h2>Wave performance</h2><div class="scroll" role="region" aria-label="Completed waves" tabindex="0"><table><thead><tr><th>Wave</th><th>Assigned</th><th>Contacted</th><th>Retention</th><th>Forecast</th><th>Spend</th><th>Estimated net</th><th>Review</th></tr></thead><tbody id="waves"></tbody></table></div>
+<p>Estimated net compares the adaptive policy with no contact, using logged assignment probabilities. Small control groups can produce unstable estimates.</p></section>
+</div>
+<div id="members" hidden>
+<div class="layout"><section class="card"><div class="line"><h2>Permission ledger</h2><input id="search" aria-label="Find synthetic member" placeholder="Find member ID" maxlength="6"></div>
+<p>Choose a member to inspect their assignment.</p>
+<div class="line paging"><select id="group" aria-label="Assignment filter"><option value="all">All members</option><option value="pending">Awaiting outcome</option><option value="assigned">Assigned</option><option value="ready">Consented, unassigned</option><option value="unknown">Missing permission</option></select>
+<div class="actions"><button id="prev" aria-label="Previous page">←</button><span id="range" role="status"></span><button id="next" aria-label="Next page">→</button></div></div>
+<div class="scroll" role="region" aria-label="Permission ledger" tabindex="0"><table><thead><tr><th>Member</th><th>Permission</th><th>Assignment</th><th>Outcome</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
+<section class="card" id="detail" aria-live="polite"></section></div>
+<section class="card"><h2>Consent coverage</h2><div id="coverage"></div><p>Permission applies to this approval and the retention study only. Missing, expired and withdrawn permissions exclude members from new assignments. Withdrawal never rewrites past events.</p></section></div>
+<div id="investigate" hidden>
+<div class="layout"><section class="card"><div class="line"><h2>Forecast investigation</h2><select id="inspect" aria-label="Investigation wave"></select></div><div id="analysis"></div>
+<p>Each contribution equals forecast retentions minus observed retentions. Positive values add to the shortfall. These associations cannot identify a cause on their own.</p></section>
+<section class="card"><h2>Review queue</h2><div id="incidents"></div></section></div>
+<section class="card"><div class="line"><h2>Live model signals</h2><a href="/live">Inspect Live AI →</a></div><p id="service"></p><div id="liveSignals"></div></section>
+</div>
+<div id="governance" hidden>
+<div class="layout"><section class="card"><h2>Audit history</h2><p>Latest 30 saved commands across approvals. Rehearsals create no campaign events.</p><div id="events"></div></section>
+<section class="card"><h2>Approval controls</h2><div id="controls"></div><a href="/automation">Open Decision studio →</a></section></div></div>
+<details class="card"><summary>How the simulation works</summary>
+<p>Rehearsal uses the default synthetic policy, generated permissions and a virtual clock. Responses are sampled from modeled probabilities, with an optional disruption in wave three. It runs at most eight waves. No evaluation outcomes are reused. No messages are sent.</p>
+<p>Approved campaigns use the saved Decision studio queue. Each member may be assigned once. Spending cannot exceed the budget. An action must fit the remaining budget before randomization. Automatic progression, when enabled, checks all conditions again after the last mature outcome arrives.</p>
+<p>The contextual bandit combines each model probability with completed outcomes for the same action and activity group, using a prior weight of 12. It favors contact when adjusted expected contribution covers cost. With 20% exploration, contact probability is either 90% or 10%.</p>
+<p>Forecast checks flag a shortfall of at least three modeled standard deviations with 30 or more outcomes. These thresholds are operational heuristics. All monetary values are illustrative. Use independent randomized evidence before real deployment.</p></details>
+</div>
+<dialog id="drawer" aria-labelledby="heading"><form id="settings">
+<h2 id="heading">Configure run</h2>
+<p id="modeHelp"></p>
+<label>Members per wave · 1 to 300<input id="batch" type="number" min="1" max="300" required></label>
+<label>Exploration · 10 to 80%<input id="exploration" type="number" min="10" max="80" required></label>
+<label>Total budget · £0 to £600,000<input id="budget" type="number" min="0" max="600000" required></label>
+<label id="shockLabel">Rehearsal conditions<select id="shock"><option value="no">Normal response</option><option value="yes">Wave 3 disruption</option></select></label>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="submit">Run rehearsal</button></div>
+</form></dialog></main></body></html>

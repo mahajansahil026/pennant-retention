@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/delivery.css">
+<title>Pennant · Deployment console</title>
+<script defer src="/deployment.js"></script></head>
+<body>
+
+<main class="wrap">
+<div class="intro">
+<div><div class="eyebrow" id="environment">Checking service</div><h1>Deployment console</h1>
+<p>Monitor your release, scoring traffic and 30-day follow-up.</p></div>
+<div class="actions"><span id="updated" role="status"></span><button id="refresh">Refresh</button></div>
+</div>
+<p role="alert" id="problem" hidden></p>
+<section class="banner" aria-label="Service status">
+<div><strong id="status">Checking readiness…</strong><span id="passed"></span></div>
+<div><span>Revision</span><code id="revision"></code></div>
+<div><span>Serving model</span><code id="version"></code></div>
+<div><span>Uptime</span><b id="uptime"></b></div>
+</section>
+<div class="grid">
+<section class="card">
+<div class="line"><h2>Request traffic</h2><span>5 min intervals · UTC</span></div>
+<div class="metrics" id="metrics"></div>
+<div id="plot" aria-label="Requests by time" role="group"></div>
+<div class="line axis"><span id="first"></span><span id="bucket">Choose a bar for details</span><span id="last"></span></div>
+</section>
+<section class="card"><div class="line"><h2>Readiness checks</h2><span id="ratio"></span></div><div id="checks"></div></section>
+<section class="card"><div class="line"><h2>Outcome tracking</h2><span>Current model</span></div>
+<p>Follow live predictions for 30 days before recording a verified result.</p>
+<div class="metrics" id="outcomes"></div><div class="meter"><div id="fill"></div></div>
+<p id="coverage"></p>
+{% if user.role == 'operator' %}
+<details><summary>Record an observed outcome</summary>
+<form id="record"><label for="key">Prediction ID</label><input id="key" placeholder="32-character ID from the prediction response" required pattern="[a-f0-9]{32}" maxlength="32">
+<label for="result">Churn during the first 30 days</label><select id="result" required><option value="">Choose observed result</option><option value="1">Churned</option><option value="0">Stayed</option></select>
+<button class="primary">Save outcome</button><p id="message" role="status"></p></form>
+</details>{% endif %}</section>
+<section class="card"><h2>Service starts</h2><p>Most recent revisions · UTC</p><div id="starts"></div>
+<details><summary>Release controls</summary><p>Deployments and rollbacks run through the production workflow in GitHub Actions. A restart can reuse the same revision.</p></details>
+</section>
+</div>
+{% if user.role == 'operator' %}
+<section class="card audit">
+<div class="line"><h2>Access &amp; activity</h2><select id="filter" aria-label="Filter audit events"><option>All events</option><option>Errors</option><option>Predictions</option><option>Sign-ins</option></select></div>
+<div class="scroll" role="region" tabindex="0" aria-label="Account activity"><table><thead><tr><th>Time · UTC</th><th>Actor</th><th>Event</th><th>Status</th><th>Revision</th></tr></thead><tbody id="activity"></tbody></table></div>
+</section>{% endif %}
+<section class="card guide"><div class="line"><h2>API reference</h2><a href="/api/v1/openapi.json">OpenAPI 3.1 ↗</a></div>
+<p>Use the scoring service with analyst or operator access. An optional bearer token can submit predictions only.</p>
+<details><summary><code>POST /api/v1/predict</code></summary>
+<p>Use 27–75 days of tenure and one workout count (0–5) per complete membership week, oldest first. Save the returned prediction ID and follow-up date in your own system.</p>
+<pre>{"tenure_days":41,"workouts":[3,4,3,2,1,0]}</pre></details>
+<details><summary><code>POST /api/v1/outcomes</code></summary><p>Operators can submit a verified churn label of 0 or 1 once the observation window ends. Conflicting updates are rejected.</p></details>
+<details><summary><code>GET /api/v1/health</code></summary><p>Signed-in users can inspect diagnostics. Public probes use <code>/livez</code> and <code>/readyz</code>.</p></details>
+</section>
+<footer>Refreshes every 30 seconds. Traffic counts include API and sign-in requests. Health probes and console polling are excluded.</footer>
+</main></body></html>

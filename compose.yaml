@@ -1,0 +1,34 @@
+services:
+  pennant:
+    image: pennant:${PENNANT_REVISION:-local}
+    build:
+      context: .
+      args:
+        REVISION: ${PENNANT_REVISION:-local}
+    environment:
+      PENNANT_USERS_FILE: /run/secrets/users
+      PENNANT_ORIGIN: http://127.0.0.1:${PENNANT_PORT:-8515}
+      PENNANT_METRICS_SHA256: ${PENNANT_METRICS_SHA256:-}
+      PENNANT_EVENT_SHA256: ${PENNANT_EVENT_SHA256:-}
+      PENNANT_TOKEN_SHA256: ${PENNANT_TOKEN_SHA256:-}
+    secrets: [users]
+    volumes:
+      - state:/var/lib/pennant
+    ports:
+      - "127.0.0.1:${PENNANT_PORT:-8515}:8515"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+secrets:
+  users:
+    file: ${PENNANT_USERS_PATH:-./.secrets/users.json}
+volumes:
+  state: {}

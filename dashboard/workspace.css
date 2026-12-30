@@ -1,0 +1,713 @@
+/* Replay layout, walkthrough and overview */
+#labPrompt .line {
+  margin-top: 20px;
+}
+#labPrompt a {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  text-decoration: none;
+}
+#labPrompt button {
+  padding: 8px;
+}
+.intro {
+  margin: 24px 0 20px;
+}
+.intro p {
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+h1 {
+  letter-spacing: -1px;
+  font-size: 29px;
+}
+h1:focus {
+  outline: none;
+}
+h2 {
+  font-size: 16px;
+}
+.primary {
+  height: 42px;
+  font-size: 13px;
+  background: #5054df;
+}
+.controls {
+  padding: 15px 0;
+  grid-template-columns: 1.08fr 1fr 1.33fr;
+}
+.controls > div {
+  padding: 0 21px;
+}
+.controls label,
+output {
+  font-size: 12px;
+}
+.controls .picker,
+.controls .steps,
+.controls .slider {
+  height: 37px;
+  font-size: 13px;
+}
+.controls .picker .icon {
+  top: 10px;
+}
+.controls .picker select {
+  font-size: 13px;
+}
+.controls .slider,
+.controls .dateControl,
+.controls > div > .picker {
+  margin-top: 6px;
+}
+.card {
+  border-radius: 14px;
+}
+#visuals {
+  margin: 17px 0;
+  gap: 17px;
+}
+.rankings .tableTools {
+  flex-wrap: wrap;
+}
+#filters {
+  flex-wrap: wrap;
+}
+#filters button {
+  font-size: 12px;
+}
+#clearEmpty {
+  display: inline-flex;
+  color: var(--blue);
+  padding: 6px 9px;
+}
+#loading {
+  padding: 30px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+#loading button {
+  margin-top: 14px;
+}
+.skeleton {
+  height: 120px;
+  margin-top: 22px;
+  border-radius: 10px;
+  background: linear-gradient(100deg, var(--light) 30%, var(--line) 48%, var(--light) 60%);
+  background-size: 200% 100%;
+  animation: loading 1.6s infinite linear;
+}
+@keyframes loading {
+  to {
+    background-position: -200% 0;
+  }
+}
+a:focus-visible,
+[tabindex="0"]:focus-visible,
+.search:focus-within {
+  outline: 3px solid var(--bar);
+  outline-offset: 2px;
+}
+dialog {
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+}
+#tour {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--card);
+  box-shadow: 0 5px 14px #121a3910;
+  border-bottom: 1px solid var(--line);
+}
+#tour:after {
+  content: "";
+  display: block;
+  width: var(--progress);
+  height: 3px;
+  background: var(--bar);
+  transition: width 0.3s;
+}
+#tour .wrap,
+.tourControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#tour .wrap {
+  padding: 13px 0;
+  justify-content: space-between;
+}
+#script > div {
+  font-weight: 680;
+}
+#script span {
+  color: var(--blue);
+  background: var(--pale);
+  border-radius: 6px;
+  display: inline-block;
+  margin-right: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+#script p {
+  font-size: 13px;
+  max-width: 78ch;
+}
+.tourControls button {
+  height: 36px;
+  min-width: 34px;
+  white-space: nowrap;
+}
+#tourBack {
+  border: 1px solid var(--line);
+}
+/* Overview */
+#visuals:has(.executiveStats) {
+  grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
+}
+.executiveStats,
+.insights {
+  grid-column: 1/-1;
+}
+.executiveStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.stat {
+  padding: 15px 18px 17px;
+  --accent: var(--blue);
+}
+.stat:nth-child(2) {
+  --accent: #0c9183;
+}
+.stat:nth-child(3) {
+  --accent: #3273d8;
+}
+.stat:nth-child(4) {
+  --accent: #d1751c;
+}
+.dark .stat:nth-child(2) {
+  --accent: #59d4b5;
+}
+.dark .stat:nth-child(3) {
+  --accent: #84b6ff;
+}
+.dark .stat:nth-child(4) {
+  --accent: #ffc27d;
+}
+.stat .line {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+  gap: 4px;
+}
+.stat .icon,
+.insights h2 .icon {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+  padding: 7px;
+  border-radius: 10px;
+  stroke-width: 2;
+}
+.stat strong {
+  display: block;
+  letter-spacing: -1.2px;
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 690;
+  margin: 2px 0 5px;
+}
+.stat small,
+.plotHint,
+.movement p,
+.mixRing small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.distribution,
+.movement,
+.insights {
+  padding: 20px 22px;
+}
+.distribution > .line,
+.movement > .line {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.distribution .curveLegend {
+  margin-top: 8px;
+  gap: 3px 10px;
+}
+.rankSurface {
+  position: relative;
+  margin: 44px 12px 0 41px;
+  height: 180px;
+  cursor: crosshair;
+}
+.rankSurface svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rankTick {
+  position: absolute;
+  top: calc(100% + 9px);
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 11px;
+}
+.cutoff,
+#cross {
+  position: absolute;
+  left: var(--cut);
+  height: 100%;
+  top: 0;
+  border-left: 1.5px dashed var(--series);
+  pointer-events: none;
+}
+.cutoff b {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  transform: translateX(var(--offset));
+  font-size: 11px;
+  padding: 3px 9px;
+  font-weight: 620;
+  border-radius: 6px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--series) 14%, var(--card));
+  white-space: nowrap;
+}
+.cutoff i {
+  position: absolute;
+  left: -1px;
+  top: var(--dot);
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--series);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--series);
+}
+#cross {
+  border-color: var(--muted);
+}
+#rankTip {
+  position: absolute;
+  top: 22%;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 12px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  z-index: 1;
+}
+#rankTip .line {
+  margin-top: 4px;
+}
+.plotHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 40px 0 0;
+  font-size: 11.5px;
+}
+.plotHint .icon {
+  width: 14px;
+  height: 14px;
+}
+.movement .segments button {
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.movement p {
+  margin-top: 2px;
+}
+.mixBody {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin-top: 10px;
+}
+.mixRing {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 149px;
+  height: 149px;
+}
+.mixRing strong {
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.mixRing svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 14;
+}
+.mix0 {
+  --tone: #f38561;
+}
+.mix1 {
+  --tone: #6564ec;
+}
+.mix2 {
+  --tone: #20b69e;
+}
+.mixRing circle {
+  stroke: var(--tone);
+}
+.mixLegend {
+  width: 100%;
+}
+.mixLegend button {
+  display: grid;
+  grid-template-columns: auto 1fr auto 54px auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 6px;
+  text-align: left;
+  font-size: 12px;
+}
+.mixLegend i {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.mixLegend span {
+  font-weight: 450;
+  text-align: right;
+  color: var(--muted);
+}
+.mixLegend .icon {
+  height: 14px;
+  width: 14px;
+  color: var(--muted);
+}
+.insights h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  --accent: var(--blue);
+}
+.insights h2 .icon {
+  padding: 5px;
+  width: 28px;
+  height: 28px;
+}
+.insights > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 15px;
+}
+.insights button {
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  text-align: left;
+  gap: 5px;
+  padding: 4px 18px;
+  border-radius: 0;
+}
+.insights button:first-child {
+  padding-left: 0;
+}
+.insights button + button {
+  border-left: 1px solid var(--line);
+}
+.insights strong {
+  font-size: 13px;
+  color: var(--blue);
+  font-weight: 610;
+}
+.insights span {
+  font-size: 12.5px;
+  font-weight: 430;
+  color: var(--muted);
+}
+.insights .icon {
+  width: 15px;
+  height: 15px;
+  margin-left: 3px;
+}
+@media (min-width: 1101px) and (max-width: 1340px) {
+  .wrap {
+    width: 95%;
+  }
+  .controls > div {
+    padding-inline: 13px;
+  }
+  .slider {
+    gap: 12px;
+  }
+  .stat {
+    padding-inline: 14px;
+  }
+  .stat .line {
+    font-size: 12px;
+  }
+  .stat small {
+    font-size: 11px;
+  }
+  .distribution,
+  .movement,
+  .auditCard,
+  .curveCard,
+  .expansion,
+  .checkpoints {
+    padding: 17px;
+  }
+  .groupGrid {
+    grid-template-columns: 1.5fr repeat(6, 1fr);
+    font-size: 11px;
+    column-gap: 4px;
+  }
+  .identity {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tableHead {
+    align-items: start;
+    flex-direction: column;
+  }
+  .targetPanel {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .targetPanel > div {
+    grid-column: 1/-1;
+  }
+  .checkpointGrid:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .person .steps {
+    margin-left: auto;
+  }
+}
+@media (max-width: 1100px) {
+  .stat {
+    padding-inline: 13px;
+  }
+  .controls > div {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 935px) {
+  .controls {
+    grid-template-columns: 1.05fr 1fr 1.17fr;
+  }
+  .controls .steps button {
+    width: 25px;
+  }
+  .controls .dateControl {
+    gap: 5px;
+  }
+  .controls .picker .icon:first-child {
+    display: none;
+  }
+  .controls .picker select {
+    padding-left: 9px;
+    padding-right: 24px;
+  }
+  .controls .slider {
+    gap: 8px;
+  }
+  .stat .line {
+    font-size: 12px;
+  }
+  .stat small {
+    font-size: 11px;
+  }
+  .executiveStats {
+    gap: 10px;
+  }
+  #visuals:has(.executiveStats) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mixBody {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  .tourControls {
+    gap: 5px;
+  }
+}
+@media (max-width: 720px) {
+  #openFinder {
+    padding: 0 7px;
+    height: 32px;
+  }
+  .controls {
+    gap: 10px;
+    padding: 13px 0;
+  }
+  .controls .steps {
+    display: flex;
+  }
+  .controls .steps button {
+    width: 35px;
+  }
+  .controls .picker .icon:first-child {
+    display: block;
+  }
+  .controls .picker select {
+    padding-left: 39px;
+    padding-right: 31px;
+  }
+  .controls .slider,
+  .controls .dateControl,
+  .controls > div > .picker {
+    margin-top: 3px;
+  }
+  .intro {
+    margin: 17px 0;
+    gap: 12px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  .intro p {
+    font-size: 12px;
+  }
+  .executiveStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat {
+    padding: 10px 12px;
+  }
+  .stat .icon {
+    width: 25px;
+    height: 25px;
+    padding: 5px;
+  }
+  .stat strong {
+    font-size: 25px;
+  }
+  #visuals {
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .insights > div {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .insights button {
+    padding: 4px 0;
+  }
+  .insights button + button {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .movement,
+  .distribution,
+  .insights {
+    padding: 16px;
+  }
+  .rankSurface {
+    height: 145px;
+  }
+  .plotHint {
+    font-size: 11px;
+  }
+  .mixBody {
+    gap: 10px;
+  }
+  #tour .wrap {
+    display: block;
+    padding: 9px 0;
+  }
+  .tourControls {
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  .tourControls button {
+    height: 32px;
+  }
+  #script p {
+    font-size: 12px;
+  }
+  #script > div {
+    font-size: 13px;
+  }
+}
+@media (max-width: 510px) {
+  .mixBody {
+    grid-template-columns: 1fr;
+  }
+  .stat .line {
+    font-size: 11px;
+  }
+  .stat .icon {
+    width: 21px;
+    height: 21px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .stat {
+    padding: 10px;
+  }
+  .stat small {
+    font-size: 10.5px;
+  }
+  .distribution .curveLegend button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .stat .icon {
+    display: none;
+  }
+  .stat .line {
+    min-height: 32px;
+    align-items: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .insights button .icon {
+    transition: transform 0.2s;
+  }
+  .insights button:hover .icon {
+    transform: translateX(4px);
+  }
+  body:not(:has(#budget:active)) :is(.rankSurface svg, .auditPlot svg, .curve svg, .mixRing svg, .bars) {
+    animation: chartIn 0.24s ease-out;
+  }
+  @keyframes chartIn {
+    from {
+      opacity: 0.7;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .track i {
+    transition: width 0.25s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

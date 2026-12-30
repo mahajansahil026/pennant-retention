@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/delivery.css">
+<title>Pennant · {% if setup %}Create account{% else %}Sign in{% endif %}</title>
+</head><body class="login">
+<main class="gate">
+<div class="pitch">
+<div class="brand"><span aria-hidden="true"><i></i><i></i><i></i></span>Pennant</div>
+<div><span class="eyebrow">Retention intelligence</span>
+<h2>See the shift<br>in activity.</h2><p>Explore churn signals, test retention strategies and monitor the model in one workspace.</p></div>
+<svg viewBox="0 0 620 258" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#969aff" stop-opacity=".46"/><stop offset="1" stop-color="#969aff" stop-opacity="0"/></linearGradient></defs>
+{% for i in range(14) %}
+<path d="M{{i*50}} 0 V258" stroke="#ffffff12"/>
+{% endfor %}
+<path fill="url(#wash)" d="M-5 198 C120 201 99 72 202 117 S302 201 389 93 S518 159 630 5 V265 H-5Z"/>
+{% for i in range(9) %}
+<path transform="translate(0,{{i*9}})" fill="none" stroke="#adafff" stroke-opacity="{{1-i*0.108}}" stroke-width="2" d="M-5 198 C120 201 99 72 202 117 S302 201 389 93 S518 159 630 5"/>
+{% endfor %}
+<circle cx="389" cy="93" r="15" fill="#c7caff55"/><circle cx="389" cy="93" r="6" fill="#fff"/>
+</svg>
+</div>
+<div class="entry">
+<form method="post" action="/login?view={{ view }}">
+<span class="eyebrow">{{ 'Local preview' if setup else 'Private workspace' }}</span>
+<h1>{{ 'Create your account' if setup else 'Welcome back' }}</h1>
+<p>{% if setup %}Set up the first operator on this computer. Use a lowercase username and a password of at least 14 characters.{% else %}Sign in to continue to your workspace.{% endif %}</p>
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+{% if setup %}<input type="hidden" name="setup" value="1">{% endif %}
+<label for="username">Username</label><input id="username" name="username" autocomplete="username" required maxlength="40" autocapitalize="none" spellcheck="false" {% if setup %}minlength="3" pattern="[a-z][a-z0-9_.\-]{2,39}" title="Start with a lowercase letter. Use lowercase letters, numbers, dots, hyphens and underscores."{% endif %}>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="{{'new-password' if setup else 'current-password'}}" required maxlength="256" {% if setup %}minlength="14"{% endif %}>
+<button class="primary">{{'Create operator account' if setup else 'Sign in'}} <span aria-hidden="true">→</span></button>
+<small>Sessions expire after 30 minutes of inactivity.</small>
+</form></div></main>
+<button id="loginTheme" type="button">Dark mode</button>
+<script nonce="{{ nonce }}">
+  const toggle = document.getElementById("loginTheme");
+  function applyMode(dark) {
+    document.body.classList.toggle("dark", dark);
+    toggle.textContent = dark ? "Light mode" : "Dark mode";
+  }
+  try { applyMode(localStorage.getItem("pennant.theme") === "dark"); } catch {}
+  toggle.onclick = () => {
+    applyMode(!document.body.classList.contains("dark"));
+    try { localStorage.setItem("pennant.theme", document.body.classList.contains("dark") ? "dark" : "light"); } catch {}
+  };
+</script></body></html>

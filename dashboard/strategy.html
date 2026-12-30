@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pennant · Retention strategy</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="strategy.css" />
+    <script defer src="strategy.js"></script>
+  </head>
+  <body>
+    <div id="pageTools">
+      <button id="guide" aria-label="Methods" title="Methods"><i data-icon="book-open"></i></button>
+    </div>
+    <nav id="moduleTabs" aria-label="Strategy views">
+      <button data-page="explain" aria-pressed="true"><i data-icon="layers"></i>Explain risk</button>
+      <button data-page="simulate" aria-pressed="false"><i data-icon="activity"></i>What-if lab</button>
+      <button data-page="segments" aria-pressed="false"><i data-icon="users"></i>Risk segments</button>
+      <button data-page="plan" aria-pressed="false"><i data-icon="target"></i>Retention ROI</button>
+    </nav>
+    <main class="wrap">
+      <div id="loading" role="status" class="card">
+        Loading model explanations…
+        <div class="skeleton"></div>
+      </div>
+      <div id="workspace" hidden>
+        <div class="intro">
+          <div>
+            <h1 tabindex="-1"></h1>
+            <p id="description"></p>
+          </div>
+          <button id="download" class="primary"><i data-icon="download"></i>Export contact plan</button>
+        </div>
+        <section class="card settings" aria-label="Strategy settings">
+          <label>Snapshot date<select id="date"></select></label>
+          <label>Optimized model<select id="model"></select></label>
+          <label id="personLabel">Subscriber by risk<select id="person"></select></label>
+          <div class="capacity">
+            <div class="line">
+              <label for="capacity">Weekly contacts</label><output for="capacity" id="amount"></output>
+            </div>
+            <input type="range" min="1" max="100" id="capacity" value="25" />
+          </div>
+        </section>
+        <div id="status" class="visuallyHidden" role="status"></div>
+        <div id="notice" role="status" hidden></div>
+        <div id="analysis"></div>
+        <footer>
+          <span id="version"></span><span>30-day scores · Simulated data · Planning only</span>
+        </footer>
+      </div>
+    </main>
+    <dialog id="methods" aria-labelledby="guideTitle">
+      <div class="line">
+        <h2 id="guideTitle">How to read the results</h2>
+        <button id="close" aria-label="Close methods"><i data-icon="x"></i></button>
+      </div>
+      <h3>Optimized models</h3>
+      <p>
+        These are the four frozen Phase 11 models before optional recalibration. The replay dashboard
+        retains the original models. Equal scores are ordered by subscriber ID.
+      </p>
+      <h3>Feature importance and SHAP</h3>
+      <p id="shapNote"></p>
+      <p>
+        Each feature moves predicted risk up or down from the model’s training average. Impacts are in
+        percentage points. Rounding can affect sums. Global importance averages absolute impacts over the
+        displayed population. These inputs overlap and some feature combinations may be unrealistic.
+        Contributions describe predictions and cannot establish causes.
+      </p>
+      <h3>Model uncertainty</h3>
+      <p id="bootNote"></p>
+      <h3>What-if lab</h3>
+      <p>
+        The two most recent completed weeks are editable. The simulator recomputes the workout features and
+        scores, keeping tenure and all other subscribers fixed. Edits do not change the original ranking,
+        contact plan or training data.
+      </p>
+      <h3>Risk segments</h3>
+      <p>
+        High starts at 25%, medium starts at 10%, and low is below 10%. These are illustrative planning
+        thresholds. The weekly contact budget is applied to the full ranking before filtering.
+      </p>
+      <h3>Retention assumptions</h3>
+      <p>
+        Expected cancellations equal the selected risk scores added together. The assumed save rate is the
+        share of those cancellations that outreach could prevent. Net value equals expected saves times the
+        contribution per save, less outreach costs. ROI divides net value by cost. All inputs are
+        hypothetical. No retention effect was measured and no messages are sent.
+      </p>
+    </dialog>
+  </body>
+</html>

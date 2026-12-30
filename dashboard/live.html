@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pennant · Live AI</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/delivery.css"><link rel="stylesheet" href="/live.css"><script defer src="/live.js"></script>
+</head><body>
+
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Retention intelligence</div><h1>Live AI operations</h1>
+<p>Follow subscriber events from the first score to the 30-day outcome.</p></div>
+<div class="actions">
+<button id="pause">Pause updates</button>
+{% if user.role == 'operator' %}<button id="demo" class="primary">Run rehearsal</button>{% endif %}
+</div></div>
+<div role="alert" id="problem" hidden></div>
+<div id="simulation" hidden><strong>Synthetic rehearsal</strong> · 60 days compressed. Activity and events show the scoring hour. Outcomes show follow-up. Live data stays unchanged. <button id="back">Return to live</button></div>
+<div class="ribbon"><div><small id="mode">Connecting</small><strong id="worker">Checking worker…</strong></div>
+<div><small>Storage</small><strong id="engine">—</strong></div><div><small>Serving model</small><code id="version">—</code></div>
+<div><small>Last update · UTC</small><strong id="updatedAt">—</strong></div></div>
+<div class="switch" role="group" aria-label="Live views"><button data-view="pulse" aria-pressed="true">Overview</button><button data-view="quality" aria-pressed="false">Drift &amp; incidents</button><button data-view="release" aria-pressed="false">Model review</button></div>
+<div role="status" id="notice"></div>
+<div id="pulse">
+<section id="tiles" aria-label="Live metrics"></section>
+<div class="grid">
+<section class="card"><div class="line"><h2>Scoring activity</h2><select id="measure" aria-label="Chart metric"><option value="volume">Score count</option><option value="risk">Mean risk</option></select></div>
+<p>Last hour · five-minute intervals · UTC</p>
+<div id="bars"></div><div class="line"><span id="from"></span><span id="detail"></span><span id="to"></span></div></section>
+<section class="card"><h2>Outcome coverage</h2><p>Evidence collected after 30 days</p><div id="progress"></div></section>
+<section class="card"><div class="line"><h2>Event stream</h2><select id="kind" aria-label="Filter events"><option value="">All events</option><option>snapshot</option><option>active</option><option>cancelled</option></select></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Recent events"><table><thead><tr><th>Received · UTC</th><th>Event</th><th>Risk</th></tr></thead><tbody id="events"></tbody></table></div></section>
+<section class="card"><h2>Connect a feed</h2><p>Send one event at a time. Retries reuse the original prediction. Reusing an ID with changed data returns a conflict.</p>
+<details><summary>View event format</summary><p>POST /api/v1/events with the event token. Use current Unix seconds for a new snapshot.</p>
+<pre id="example"></pre><p>Send active to confirm continuous subscription or cancelled with the cancellation time. Use the same opaque subscription key and a new event ID.</p></details>
+<div class="foot"><a href="/api/v1/openapi.json">API reference ↗</a>{% if user.role == 'operator' %}<a href="/api/live/metrics">Metrics ↗</a>{% endif %}</div></section></div></div>
+<div id="quality" hidden><div class="grid"><section class="card"><h2>Distribution shift · PSI</h2><p id="scope"></p><div id="signals"></div>
+<details><summary>How to read drift</summary><p>PSI compares the latest 200 scores with the frozen training distribution. A shift of 0.25 opens an incident after 30 samples. The distance column shows the largest cumulative gap across the same bins. A shift alone does not establish declining accuracy.</p></details></section>
+<section class="card"><div class="line"><h2>Incident queue</h2><span id="openCount"></span></div><p>Checks run every 15 seconds. Resolved incidents close automatically.</p><div id="alerts"></div></section></div></div>
+<div id="release" hidden><div class="grid"><section class="card"><h2>Champion vs. challenger</h2><p>Both models score the same new subscribers. Lower Brier scores are better.</p><div id="comparison"></div>
+<details><summary>Promotion rules</summary><p>Refit after 80 distinct labeled subscribers, at least 10 per class and 40 new labels. The first 40 unseen subscribers form a fixed evaluation cohort. All outcomes must mature, with at least five per class. A challenger needs a Brier improvement of 0.005 and operator approval.</p></details></section>
+<section class="card"><h2>Decision history</h2><p>Training, approvals and recovery · UTC</p><div id="history"></div><div id="restore"></div></section></div></div>
+<footer>Live updates every three seconds. Only subscription events enter the training and evaluation cohorts.</footer>
+</main></body></html>

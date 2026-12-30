@@ -1,0 +1,130 @@
+{
+  "run_id": "2a99bd35e644b496",
+  "version": "49537c2c4d9a47e0",
+  "source": {
+    "optimize_models.py": "9038543d22c8de28ec3393bcb3f62666ba0990aabd475b31cfb37b357c261873",
+    "train_models.py": "7ceb95f7ae9437909a39765f73399f913c22342e951c46b1837f684c3d5e69ea",
+    "build_weekly_snapshots.py": "7da8d19636bf20a712474e447d2d547c3e758c003b6bf05d4d9edd0c91b61aba"
+  },
+  "packages": {
+    "python": "3.15.2",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "created": "2026-12-27T09:39:56.324080+00:00",
+  "seed": 42,
+  "freeze": "2026-09-01",
+  "champion": "logistic",
+  "chosen": "logistic-extended-10",
+  "settings": {
+    "logistic": {
+      "family": "logistic",
+      "schema": "extended",
+      "value": 10
+    },
+    "extra_trees": {
+      "family": "extra_trees",
+      "schema": "extended",
+      "value": 12
+    },
+    "forest": {
+      "family": "forest",
+      "schema": "extended",
+      "value": 6
+    },
+    "boosted": {
+      "family": "boosted",
+      "schema": "extended",
+      "value": 2
+    }
+  },
+  "features": {
+    "logistic": [
+      "tenure_days",
+      "previous_2w_workouts",
+      "recent_2w_workouts",
+      "activity_change_2w",
+      "last_week",
+      "last_week_delta",
+      "active_share",
+      "idle_weeks",
+      "peak",
+      "weekly_std",
+      "weekly_slope",
+      "recent_vs_prior_mean",
+      "four_week_total"
+    ],
+    "extra_trees": [
+      "tenure_days",
+      "previous_2w_workouts",
+      "recent_2w_workouts",
+      "activity_change_2w",
+      "last_week",
+      "last_week_delta",
+      "active_share",
+      "idle_weeks",
+      "peak",
+      "weekly_std",
+      "weekly_slope",
+      "recent_vs_prior_mean",
+      "four_week_total"
+    ],
+    "forest": [
+      "tenure_days",
+      "previous_2w_workouts",
+      "recent_2w_workouts",
+      "activity_change_2w",
+      "last_week",
+      "last_week_delta",
+      "active_share",
+      "idle_weeks",
+      "peak",
+      "weekly_std",
+      "weekly_slope",
+      "recent_vs_prior_mean",
+      "four_week_total"
+    ],
+    "boosted": [
+      "tenure_days",
+      "previous_2w_workouts",
+      "recent_2w_workouts",
+      "activity_change_2w",
+      "last_week",
+      "last_week_delta",
+      "active_share",
+      "idle_weeks",
+      "peak",
+      "weekly_std",
+      "weekly_slope",
+      "recent_vs_prior_mean",
+      "four_week_total"
+    ]
+  },
+  "calibration": {
+    "slope": 1.0221370485306678,
+    "intercept": 0.3980513126934148,
+    "rows": 221
+  },
+  "train_rows": 430,
+  "train_members": 90,
+  "last_label": "2026-08-30",
+  "test_rows": 234,
+  "test_members": 79,
+  "validation_rows": 221,
+  "test_hash": "d90e5b0a21b4425901ac9766d151dd31cb724cc6785da1cf6a4e20a16be8b717",
+  "train_hash": "689fa7e8023cada3ed4c488e48bee50d23e9f4b593f9dcbeff7958f6e85394dc",
+  "files": {
+    "calibration.csv": "bc1e5de10a533f41ec5fd040892b9b97aee446b177a1d9d69a28619f0c7b8433",
+    "drift.csv": "14fafb0d41aaf1190245307f5e41c80749d8ac0564dc9c52a305b17405e00ba7",
+    "folds.csv": "acb5bc1879c85054d4b4ddd926676ff48f7659e548bf4c552a41d60f73b2009a",
+    "models.joblib": "7de72f3e1b5f6b8a167c18a60925a24ae45b2a26d280e9987ef59307d2d606e7",
+    "out_of_time.csv": "b93acb16367545447731d92029d9f4c4738cc2a176b01b30f9d3bc8cf390a6bf",
+    "predictions.csv": "3e04cfbfacf271b72243af921aff283834ed9b6331ed53b9fd2acfcece0ba1f6",
+    "report.html": "248b6719a5381cb08aa0f068077773d1259ba4e83bd88c2d5b87769c076bb871",
+    "scorecard.csv": "26644a58a1ede6bd3ca77c12971a943679f436d2edabc3b4a5e07d34fece0a6e",
+    "search.csv": "1d37b8779f26d4c0a8f9cc4de7aa2f074b73fcf97e30db87fc2289f54646bed8",
+    "summary.md": "7af431d0e9a8884e61fb05e95c01be7d2c427336889b42afc1ecdb3c8973e51e"
+  }
+}

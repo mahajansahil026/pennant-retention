@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: pennant-retention
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /readyz
+    envVars:
+      - key: PENNANT_USERS
+        sync: false
+      - key: PENNANT_STATE_DIR
+        value: /tmp/pennant/state

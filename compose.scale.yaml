@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    environment:
+      POSTGRES_DB: pennant
+      POSTGRES_USER: pennant
+      POSTGRES_PASSWORD_FILE: /run/secrets/password
+    secrets: [password]
+    volumes: [pgdata:/var/lib/postgresql]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pennant -d pennant"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    image: pennant:${PENNANT_REVISION:-scale}
+    build:
+      context: .
+      args:
+        REVISION: ${PENNANT_REVISION:-scale}
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      replicas: 2
+    environment:
+      PENNANT_ORIGIN: http://127.0.0.1:${PENNANT_PORT:-8516}
+      PENNANT_USERS_FILE: /run/secrets/users
+      PENNANT_DATABASE_FILE: /run/secrets/dsn
+      PENNANT_METRICS_SHA256: ${PENNANT_METRICS_SHA256:-}
+      PENNANT_EVENT_SHA256: ${PENNANT_EVENT_SHA256:-}
+      PENNANT_TOKEN_SHA256: ${PENNANT_TOKEN_SHA256:-}
+    secrets: [users,dsn]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    logging:
+      options: {max-size: 10m, max-file: "3"}
+  proxy:
+    image: nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["127.0.0.1:${PENNANT_PORT:-8516}:8080"]
+    restart: unless-stopped
+secrets:
+  users:
+    file: ${PENNANT_SECRETS:-./.secrets}/users.json
+  password:
+    file: ${PENNANT_SECRETS:-./.secrets}/password
+  dsn:
+    file: ${PENNANT_SECRETS:-./.secrets}/dsn
+volumes:
+  pgdata: {}

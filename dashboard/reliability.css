@@ -1,0 +1,589 @@
+#visuals:has(.auditSummary) {
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+}
+.auditPreview {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 16px;
+  padding: 20px 24px;
+  align-items: center;
+}
+.auditPreview > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.auditPreview p {
+  font-size: 13px;
+}
+.auditPreview strong {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 640;
+  margin-top: 4px;
+}
+#hoverPoint {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--series);
+}
+.segmentBars {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.segmentBars h3 {
+  font-size: 13px;
+  font-weight: 610;
+}
+.segmentBars > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) 2fr 48px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.segmentBars b {
+  font-weight: 590;
+  text-align: right;
+  color: var(--ink);
+}
+.segmentBars .track {
+  height: 7px;
+}
+.auditSummary,
+.caseReview {
+  grid-column: 1/-1;
+}
+.auditSummary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 18px 0;
+}
+.auditSummary > div {
+  padding: 0 24px;
+}
+.auditSummary > div + div {
+  border-left: 1px solid var(--line);
+}
+.auditSummary span,
+.auditSummary small,
+.auditCard p,
+.matrixFoot,
+.bandStats {
+  color: var(--muted);
+  font-size: 13px;
+}
+.auditSummary span {
+  font-weight: 570;
+}
+.auditSummary strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 680;
+  letter-spacing: -1px;
+  margin: 1px 0;
+}
+.auditSummary small {
+  display: block;
+  font-size: 12px;
+}
+.auditSummary .track {
+  margin-top: 12px;
+  height: 4px;
+  background: var(--pale);
+}
+.auditCard {
+  padding: 22px 24px;
+  min-width: 0;
+}
+.auditCard > .line {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.auditCard p {
+  margin-top: 4px;
+}
+.rankingCurve .curveLegend {
+  margin-top: 11px;
+}
+.auditPlot {
+  position: relative;
+  margin: 22px 17px 0 54px;
+  height: 184px;
+  cursor: crosshair;
+  border-left: 1px solid var(--line);
+}
+.auditPlot svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.auditPlot path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.auditPlot .gridlines span {
+  text-indent: -34px;
+}
+.auditTick,
+.yCaption,
+.auditAxis,
+.auditKey {
+  font-size: 11px;
+  color: var(--muted);
+}
+.auditTick {
+  position: absolute;
+  top: calc(100% + 7px);
+  transform: translateX(-50%);
+}
+.yCaption {
+  position: absolute;
+  top: 50%;
+  left: -49px;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.auditAxis {
+  text-align: center;
+  margin: 29px 0 0 36px;
+}
+.auditKey {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  margin-top: 13px;
+}
+.auditKey > * {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 530;
+}
+.auditKey span:before {
+  content: "";
+  width: 18px;
+  border-top: 1px dashed;
+}
+.auditKey b:before,
+#auditPoint {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--series);
+}
+#auditPoint {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 3.5px var(--series);
+}
+#auditTip {
+  position: absolute;
+  pointer-events: none;
+  white-space: pre;
+  background: var(--ink);
+  color: var(--card);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+  z-index: 1;
+}
+.confusion {
+  display: flex;
+  flex-direction: column;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  grid-template-rows: auto 1fr 1fr;
+  gap: 10px;
+  flex: 1;
+  margin: 22px 0;
+}
+.matrix b {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 570;
+  align-self: center;
+}
+.matrix b:nth-child(-n + 3) {
+  text-align: center;
+}
+.matrix button {
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 11px;
+  font-size: 13px;
+  min-height: 95px;
+  color: var(--cell);
+  background: color-mix(in srgb, var(--cell) 9%, var(--card));
+  border: 1px solid transparent;
+}
+.matrix button:hover {
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--cell) 15%, var(--card));
+}
+.matrix strong {
+  font-size: 29px;
+  line-height: 1.25;
+  font-weight: 670;
+  letter-spacing: -1px;
+}
+.matrix .right {
+  --cell: var(--green);
+}
+.matrix .wrong {
+  --cell: var(--red);
+}
+.matrixFoot,
+.bandStats {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.matrixFoot b,
+.bandStats b {
+  color: var(--ink);
+  font-weight: 610;
+}
+.calibration {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+}
+.segmentCard {
+  grid-column: 1;
+  grid-row: 3;
+}
+#auditGroup {
+  appearance: auto;
+  width: auto;
+  padding: 7px 11px;
+  font-size: 13px;
+}
+.bandGrid,
+.groupGrid {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  text-align: right;
+  font-size: 12px;
+  column-gap: 7px;
+  border-radius: 0;
+  padding: 11px 0;
+}
+.bandGrid {
+  grid-template-columns: 1fr 0.9fr 1fr 1fr;
+  column-gap: 12px;
+  flex: 1;
+}
+.groupGrid {
+  grid-template-columns: minmax(114px, 2fr) repeat(6, minmax(0, 1fr));
+  padding: 15px 0;
+}
+.bandGrid > :first-child,
+.groupGrid > :first-child {
+  text-align: left;
+}
+.bandGrid b,
+.groupGrid b {
+  font-weight: 600;
+}
+.bandHeader,
+.groupHead {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 570;
+  margin-top: 11px;
+  flex: 0;
+}
+button.bandGrid,
+button.groupGrid {
+  border-top: 1px solid var(--line);
+}
+.bandGrid i {
+  display: block;
+  margin-top: 5px;
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--bar) var(--size), var(--line) var(--size));
+}
+.bandGrid span:last-child i {
+  background: linear-gradient(to right, var(--green) var(--size), var(--line) var(--size));
+}
+.bandStats {
+  display: flex;
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.bandStats b {
+  margin-left: 4px;
+}
+.noRisk {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  align-content: center;
+  flex: 1;
+  padding: 28px 0;
+}
+.noRisk .icon {
+  width: 30px;
+  height: 30px;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+.noRisk > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+.noRisk button,
+#clearSlice {
+  background: var(--pale);
+  color: var(--blue);
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.groupGrid span:last-child {
+  color: var(--blue);
+  font-weight: 650;
+}
+.auditCard .auditNote {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  font-size: 12px;
+  margin-top: 0;
+}
+.casePair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 17px;
+  gap: 24px;
+}
+.casePair > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+.casePair h3,
+.noRisk h3 {
+  font-size: 14px;
+  font-weight: 640;
+}
+.casePair .line {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.casePair a,
+.casePair button {
+  color: var(--blue);
+  font-weight: 590;
+  gap: 5px;
+}
+.casePair a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  margin: 12px 0 2px;
+}
+.casePair a:hover {
+  text-decoration: underline;
+}
+.casePair button {
+  font-size: 12px;
+}
+.casePair .icon {
+  width: 16px;
+  height: 16px;
+}
+#clearSlice {
+  margin: 0 0 16px 22px;
+}
+#rankTitle:focus {
+  outline: none;
+}
+@media (max-width: 1180px) {
+  .auditCard {
+    padding: 18px;
+  }
+  .groupGrid {
+    column-gap: 4px;
+    font-size: 11px;
+    grid-template-columns: 1.6fr repeat(6, 1fr);
+  }
+  .bandGrid {
+    column-gap: 6px;
+  }
+}
+@media (max-width: 1050px) {
+  .auditSummary > div {
+    padding: 0 13px;
+  }
+  .auditSummary small {
+    font-size: 11px;
+  }
+  .tableHead {
+    align-items: start;
+    flex-direction: column;
+  }
+  .tableTools,
+  #filters {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 990px) {
+  .auditPreview {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 16px;
+  }
+  .auditPreview > div:first-child {
+    grid-column: 1/-1;
+  }
+  .auditPreview > div:nth-child(2) {
+    padding: 0;
+    border: none;
+  }
+  #visuals:has(.auditSummary) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .segmentCard,
+  .calibration {
+    grid-area: auto;
+  }
+  .groupGrid {
+    font-size: 12px;
+  }
+  .matrix {
+    margin: 18px 0;
+  }
+  .matrix button {
+    min-height: 80px;
+  }
+}
+@media (max-width: 760px) {
+  .auditSummary {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+  }
+  .auditSummary > div:nth-child(3) {
+    border: none;
+  }
+  .auditSummary strong {
+    font-size: 24px;
+  }
+  .auditSummary small {
+    min-height: 33px;
+  }
+  .auditSummary .track {
+    margin-top: 6px;
+  }
+  .casePair {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .casePair > div + div {
+    padding: 15px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .rankingCurve .curveLegend {
+    gap: 3px 6px;
+  }
+}
+@media (max-width: 620px) {
+  .auditPreview {
+    gap: 9px;
+  }
+  .auditPreview > div + div {
+    padding: 0;
+    border: 0;
+    font-size: 11px;
+  }
+  .auditPreview strong {
+    font-size: 14px;
+  }
+  .segmentBars > div {
+    font-size: 11px;
+  }
+  .auditCard {
+    padding: 16px;
+  }
+  .auditCard p {
+    font-size: 12px;
+  }
+  .groupHead {
+    display: none;
+  }
+  .groupGrid {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 8px;
+    text-align: left;
+  }
+  .groupGrid b {
+    grid-column: 1/-1;
+    font-size: 13px;
+  }
+  .groupGrid span:before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .segmentCard > p:first-of-type {
+    margin-bottom: 15px;
+  }
+  .matrix {
+    gap: 6px;
+  }
+  .matrix button,
+  .matrix b {
+    font-size: 11px;
+  }
+  .matrix strong {
+    font-size: 25px;
+  }
+  .auditKey {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .auditPlot {
+    height: 165px;
+  }
+  .bandGrid {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .bandGrid {
+    column-gap: 4px;
+    font-size: 10px;
+  }
+  .matrix b {
+    max-width: 58px;
+    justify-self: center;
+  }
+  .matrixFoot,
+  .bandStats {
+    font-size: 12px;
+  }
+  .auditSummary small {
+    min-height: 34px;
+  }
+}

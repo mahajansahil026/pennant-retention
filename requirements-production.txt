@@ -1,0 +1,20 @@
+-r requirements.txt
+narwhals==2.31.0
+threadpoolctl==3.8.0
+cloudpickle==3.1.3
+Flask==3.1.3
+Werkzeug==3.1.9
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+itsdangerous==2.2.0
+click==8.5.1
+blinker==1.9.0
+waitress==3.0.2
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+cffi==2.1.1
+pycparser==3.12
+psycopg[binary]==3.3.11
+psycopg-pool==3.3.4
+typing-extensions==4.16.0
+tzdata==2026.6; sys_platform == "win32"

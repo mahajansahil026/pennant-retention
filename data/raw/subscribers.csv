@@ -1,0 +1,261 @@
+subscriber_id,signup_date,plan,channel,region,cancelled_on
+10001,2026-09-29,annual,Referral,Scotland,
+10002,2026-05-01,monthly,App store,North West,
+10003,2026-07-29,monthly,Paid social,Midlands,
+10004,2026-09-04,monthly,Paid social,Scotland,
+10005,2026-05-02,monthly,Paid social,North West,
+10006,2026-07-07,annual,App store,Wales,
+10007,2026-09-13,annual,Referral,South East,
+10008,2026-06-11,monthly,App store,Wales,2026-10-30
+10009,2026-10-09,annual,Referral,Midlands,
+10010,2026-05-07,annual,Referral,Scotland,
+10011,2026-07-17,annual,Referral,Wales,
+10012,2026-07-15,monthly,App store,Scotland,
+10013,2026-08-11,monthly,Referral,Midlands,
+10014,2026-09-10,annual,Paid social,Midlands,
+10015,2026-10-21,monthly,Paid social,London,
+10016,2026-04-04,monthly,Paid social,North West,
+10017,2026-05-25,annual,Paid social,North West,
+10018,2026-09-12,monthly,App store,Midlands,2026-10-12
+10019,2026-05-17,monthly,Paid social,South East,2026-07-26
+10020,2026-04-27,monthly,Paid social,Wales,2026-06-20
+10021,2026-04-30,monthly,Referral,Scotland,
+10022,2026-08-30,annual,App store,London,
+10023,2026-09-13,monthly,Paid social,Midlands,
+10024,2026-06-15,annual,App store,Midlands,
+10025,2026-10-04,monthly,App store,Wales,
+10026,2026-10-17,annual,Referral,Wales,
+10027,2026-07-16,annual,App store,London,
+10028,2026-07-01,monthly,Referral,South East,2026-09-13
+10029,2026-09-14,monthly,Referral,Midlands,
+10030,2026-09-06,monthly,Paid social,Wales,2026-10-14
+10031,2026-04-03,monthly,App store,Midlands,
+10032,2026-08-07,monthly,App store,London,
+10033,2026-08-01,monthly,App store,South East,2026-10-20
+10034,2026-07-04,monthly,Paid social,Midlands,2026-08-16
+10035,2026-07-10,monthly,App store,South East,
+10036,2026-08-25,monthly,App store,Midlands,
+10037,2026-06-01,annual,App store,London,
+10038,2026-04-29,monthly,App store,Scotland,2026-06-05
+10039,2026-09-22,monthly,Referral,London,
+10040,2026-08-30,monthly,App store,South East,
+10041,2026-10-10,monthly,App store,Scotland,
+10042,2026-07-24,monthly,Paid social,Wales,
+10043,2026-07-12,monthly,Referral,Midlands,2026-09-05
+10044,2026-05-17,monthly,Paid social,Wales,
+10045,2026-07-05,monthly,App store,North West,
+10046,2026-08-07,monthly,App store,Wales,
+10047,2026-09-21,monthly,Paid social,Midlands,
+10048,2026-10-03,annual,App store,South East,
+10049,2026-07-03,monthly,Referral,Wales,
+10050,2026-07-30,monthly,Referral,North West,2026-08-22
+10051,2026-09-28,monthly,App store,Wales,
+10052,2026-06-19,annual,App store,Wales,
+10053,2026-05-09,monthly,Referral,Midlands,
+10054,2026-09-17,annual,Referral,London,
+10055,2026-04-15,annual,App store,Midlands,
+10056,2026-10-06,monthly,App store,South East,
+10057,2026-09-03,annual,Paid social,London,
+10058,2026-06-18,annual,App store,Scotland,2026-10-31
+10059,2026-08-22,monthly,App store,Scotland,
+10060,2026-07-15,annual,Paid social,London,
+10061,2026-09-22,monthly,App store,Scotland,
+10062,2026-04-30,monthly,Paid social,Wales,2026-08-12
+10063,2026-05-27,monthly,Paid social,Scotland,
+10064,2026-07-20,monthly,App store,London,
+10065,2026-07-29,monthly,App store,Midlands,
+10066,2026-10-15,monthly,Paid social,North West,
+10067,2026-07-18,monthly,App store,Wales,2026-09-16
+10068,2026-07-28,annual,Referral,Midlands,
+10069,2026-08-21,annual,Referral,London,
+10070,2026-07-19,monthly,Paid social,Midlands,
+10071,2026-10-13,annual,Referral,London,
+10072,2026-06-15,annual,App store,North West,
+10073,2026-10-19,monthly,App store,North West,
+10074,2026-10-20,annual,Referral,South East,
+10075,2026-05-25,annual,App store,South East,2026-09-28
+10076,2026-09-15,monthly,App store,London,
+10077,2026-04-25,monthly,Paid social,South East,
+10078,2026-08-05,monthly,Paid social,Scotland,
+10079,2026-09-12,monthly,Paid social,London,
+10080,2026-07-01,monthly,Paid social,Scotland,2026-09-05
+10081,2026-08-16,monthly,Paid social,South East,2026-10-27
+10082,2026-06-03,annual,App store,North West,
+10083,2026-09-09,annual,Referral,London,
+10084,2026-07-22,monthly,Paid social,North West,2026-09-26
+10085,2026-08-22,annual,Paid social,Midlands,
+10086,2026-07-02,monthly,Paid social,London,2026-09-12
+10087,2026-09-28,annual,App store,Scotland,
+10088,2026-06-30,monthly,Referral,Scotland,
+10089,2026-05-02,monthly,Referral,Midlands,2026-06-05
+10090,2026-09-15,annual,App store,North West,
+10091,2026-09-04,monthly,App store,Scotland,2026-10-30
+10092,2026-06-03,annual,Referral,London,
+10093,2026-09-27,monthly,Referral,Midlands,
+10094,2026-06-03,annual,App store,Wales,
+10095,2026-07-26,monthly,Paid social,Scotland,2026-10-10
+10096,2026-07-17,monthly,Paid social,North West,
+10097,2026-04-22,monthly,App store,Scotland,
+10098,2026-07-14,monthly,App store,South East,2026-08-20
+10099,2026-08-28,monthly,App store,North West,
+10100,2026-08-26,monthly,Paid social,Wales,2026-10-12
+10101,2026-06-02,monthly,App store,Scotland,
+10102,2026-05-25,annual,Referral,South East,
+10103,2026-10-05,annual,Referral,Scotland,
+10104,2026-05-22,annual,Paid social,South East,
+10105,2026-09-18,monthly,Referral,South East,
+10106,2026-04-25,monthly,Paid social,Scotland,
+10107,2026-10-02,monthly,App store,Scotland,
+10108,2026-08-03,monthly,Paid social,London,2026-08-15
+10109,2026-08-16,monthly,App store,North West,
+10110,2026-09-11,monthly,App store,North West,
+10111,2026-09-05,monthly,App store,London,
+10112,2026-10-22,monthly,Paid social,South East,
+10113,2026-08-25,monthly,App store,South East,
+10114,2026-07-04,annual,Paid social,South East,
+10115,2026-08-05,monthly,App store,Wales,
+10116,2026-10-19,monthly,Paid social,Wales,
+10117,2026-04-05,annual,Paid social,London,
+10118,2026-08-05,monthly,Paid social,London,
+10119,2026-08-20,annual,Paid social,London,2026-09-30
+10120,2026-06-08,annual,Paid social,London,2026-08-04
+10121,2026-06-05,monthly,App store,Wales,2026-06-29
+10122,2026-08-03,monthly,App store,Midlands,2026-10-10
+10123,2026-06-09,monthly,App store,Scotland,
+10124,2026-06-15,annual,App store,North West,
+10125,2026-08-08,monthly,Paid social,Scotland,
+10126,2026-09-20,annual,Referral,London,
+10127,2026-04-25,monthly,App store,Wales,2026-06-23
+10128,2026-09-20,annual,App store,Midlands,
+10129,2026-07-27,annual,App store,Midlands,2026-09-26
+10130,2026-07-15,monthly,App store,London,
+10131,2026-05-17,monthly,App store,Scotland,2026-08-05
+10132,2026-08-08,monthly,Paid social,London,2026-10-13
+10133,2026-10-15,annual,Paid social,Scotland,
+10134,2026-07-28,monthly,Referral,Scotland,
+10135,2026-09-20,annual,App store,Wales,
+10136,2026-04-29,annual,App store,Wales,2026-09-15
+10137,2026-09-07,monthly,App store,South East,2026-09-29
+10138,2026-06-28,annual,App store,Wales,2026-07-26
+10139,2026-05-20,monthly,App store,Wales,2026-07-29
+10140,2026-09-20,annual,Referral,South East,
+10141,2026-04-30,monthly,App store,South East,2026-06-10
+10142,2026-06-09,monthly,App store,London,
+10143,2026-04-24,monthly,Paid social,South East,2026-07-03
+10144,2026-08-31,annual,App store,Midlands,
+10145,2026-09-11,monthly,Referral,Scotland,2026-10-07
+10146,2026-09-28,annual,App store,Wales,
+10147,2026-05-22,annual,App store,London,
+10148,2026-10-19,annual,Paid social,Scotland,
+10149,2026-10-22,monthly,Referral,Scotland,
+10150,2026-07-19,monthly,App store,Wales,2026-09-26
+10151,2026-05-30,monthly,Paid social,Midlands,
+10152,2026-10-21,monthly,App store,Scotland,
+10153,2026-06-08,annual,App store,South East,
+10154,2026-05-23,monthly,App store,London,
+10155,2026-09-04,annual,App store,South East,
+10156,2026-10-22,annual,Paid social,London,
+10157,2026-05-07,monthly,Paid social,South East,
+10158,2026-05-06,monthly,Paid social,South East,2026-07-08
+10159,2026-06-06,monthly,Paid social,Scotland,2026-08-11
+10160,2026-10-07,monthly,Paid social,Midlands,
+10161,2026-07-01,annual,App store,Wales,
+10162,2026-10-12,monthly,Paid social,Wales,
+10163,2026-08-21,monthly,Referral,Wales,
+10164,2026-07-15,monthly,App store,Scotland,
+10165,2026-07-23,monthly,App store,Wales,2026-08-11
+10166,2026-04-05,annual,App store,Scotland,
+10167,2026-05-03,monthly,App store,Midlands,2026-07-01
+10168,2026-05-27,monthly,App store,South East,2026-07-23
+10169,2026-10-14,monthly,App store,Wales,
+10170,2026-08-09,monthly,Paid social,North West,2026-10-28
+10171,2026-07-08,monthly,Paid social,London,
+10172,2026-07-19,annual,App store,London,
+10173,2026-09-04,annual,Paid social,Midlands,
+10174,2026-06-05,monthly,App store,Midlands,
+10175,2026-10-14,monthly,Paid social,Wales,
+10176,2026-04-03,annual,App store,Scotland,
+10177,2026-05-20,monthly,Paid social,Midlands,2026-07-06
+10178,2026-06-30,annual,Paid social,South East,
+10179,2026-10-20,annual,App store,South East,
+10180,2026-10-22,monthly,App store,London,
+10181,2026-10-17,monthly,Paid social,Scotland,
+10182,2026-07-31,monthly,Referral,Midlands,
+10183,2026-10-19,monthly,Referral,Midlands,
+10184,2026-06-09,annual,Referral,North West,2026-09-22
+10185,2026-06-23,monthly,App store,Wales,2026-07-20
+10186,2026-05-24,monthly,Paid social,Midlands,
+10187,2026-10-20,monthly,Referral,Midlands,
+10188,2026-09-09,annual,Referral,Midlands,
+10189,2026-06-06,monthly,Paid social,Scotland,2026-07-27
+10190,2026-07-17,annual,Paid social,Wales,
+10191,2026-08-04,monthly,Paid social,Wales,
+10192,2026-07-04,monthly,App store,South East,
+10193,2026-08-07,monthly,App store,South East,2026-09-02
+10194,2026-06-15,monthly,App store,Midlands,
+10195,2026-10-16,annual,Paid social,London,
+10196,2026-07-01,monthly,Paid social,South East,
+10197,2026-10-10,annual,Referral,North West,
+10198,2026-08-30,monthly,App store,Wales,
+10199,2026-05-04,monthly,Paid social,Scotland,2026-07-15
+10200,2026-09-24,monthly,App store,Midlands,
+10201,2026-04-15,annual,App store,South East,
+10202,2026-07-03,monthly,Referral,South East,
+10203,2026-10-14,monthly,Paid social,London,2026-10-28
+10204,2026-09-08,annual,App store,Wales,
+10205,2026-10-06,monthly,App store,North West,
+10206,2026-07-14,monthly,App store,North West,
+10207,2026-04-09,annual,App store,Midlands,
+10208,2026-08-21,monthly,Paid social,South East,2026-09-23
+10209,2026-08-25,annual,Paid social,London,
+10210,2026-06-18,annual,App store,London,
+10211,2026-04-19,monthly,App store,Midlands,2026-05-19
+10212,2026-09-15,monthly,Paid social,London,
+10213,2026-09-05,monthly,App store,Midlands,
+10214,2026-09-04,monthly,App store,London,
+10215,2026-05-22,annual,App store,South East,
+10216,2026-04-12,monthly,Paid social,Wales,
+10217,2026-10-13,monthly,App store,Scotland,
+10218,2026-09-06,monthly,App store,Wales,
+10219,2026-10-10,monthly,Paid social,Wales,
+10220,2026-08-10,monthly,App store,London,
+10221,2026-07-13,annual,App store,London,2026-08-16
+10222,2026-09-25,monthly,App store,South East,
+10223,2026-07-21,monthly,App store,Wales,2026-09-20
+10224,2026-09-26,monthly,App store,North West,
+10225,2026-08-11,monthly,Referral,London,
+10226,2026-08-19,monthly,App store,Scotland,
+10227,2026-06-13,monthly,Paid social,North West,2026-06-26
+10228,2026-07-07,monthly,Paid social,North West,2026-08-06
+10229,2026-05-14,monthly,App store,London,
+10230,2026-04-24,monthly,Paid social,Midlands,2026-06-26
+10231,2026-07-23,monthly,App store,Wales,2026-09-23
+10232,2026-09-17,monthly,Referral,Wales,
+10233,2026-05-22,monthly,Paid social,London,2026-06-12
+10234,2026-05-24,annual,Referral,South East,
+10235,2026-10-13,monthly,Paid social,North West,
+10236,2026-06-15,monthly,App store,Midlands,
+10237,2026-10-06,monthly,Paid social,South East,
+10238,2026-04-10,monthly,App store,South East,
+10239,2026-07-28,monthly,App store,South East,
+10240,2026-08-23,annual,App store,Wales,
+10241,2026-07-26,monthly,Referral,Midlands,
+10242,2026-07-17,monthly,Paid social,Midlands,2026-08-15
+10243,2026-08-30,monthly,Paid social,Wales,2026-09-22
+10244,2026-07-10,monthly,App store,London,
+10245,2026-10-16,monthly,App store,Midlands,
+10246,2026-05-14,monthly,Paid social,London,
+10247,2026-04-15,monthly,App store,South East,
+10248,2026-08-14,annual,App store,Midlands,
+10249,2026-10-15,monthly,App store,Scotland,
+10250,2026-05-20,monthly,Paid social,South East,
+10251,2026-06-29,annual,App store,Scotland,
+10252,2026-04-14,annual,App store,Scotland,2026-08-07
+10253,2026-06-28,monthly,Referral,North West,2026-09-03
+10254,2026-08-24,monthly,App store,Wales,
+10255,2026-07-13,monthly,App store,Wales,
+10256,2026-09-20,monthly,Referral,South East,
+10257,2026-08-08,monthly,Referral,London,
+10258,2026-05-31,monthly,Paid social,Scotland,2026-08-01
+10259,2026-07-14,monthly,Paid social,Scotland,
+10260,2026-09-06,monthly,App store,Midlands,

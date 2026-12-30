@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pennant · Executive overview</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="budget.css" />
+    <link rel="stylesheet" href="profiles.css" />
+    <link rel="stylesheet" href="reliability.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <script src="profiles.js" defer></script>
+    <script src="budget.js" defer></script>
+    <script src="reliability.js" defer></script>
+    <script src="overview.js" defer></script>
+    <script src="workspace.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div id="pageTools">
+      <button id="help" aria-label="Dashboard guide" title="Dashboard guide">
+        <span data-icon="book-open"></span>
+      </button>
+    </div>
+
+    <section id="tour" hidden aria-label="Interview walkthrough">
+      <div class="wrap">
+        <div role="status" id="script"></div>
+        <div class="tourControls">
+          <button id="tourBack" aria-label="Previous step"><span data-icon="chevron-left"></span></button>
+          <button id="tourNext" class="primary"></button>
+          <button id="tourExit" aria-label="Exit walkthrough"><span data-icon="x"></span></button>
+        </div>
+      </div>
+    </section>
+    <main class="wrap">
+      <div id="error" role="alert" hidden></div>
+      <div class="intro">
+        <div>
+          <h1 tabindex="-1">Executive overview</h1>
+          <p id="description"></p>
+        </div>
+        <button id="reveal" class="primary" disabled>Reveal next 30 days</button>
+      </div>
+      <div id="loading" class="card" role="status"></div>
+      <div id="workspace" hidden>
+        <section class="card controls" aria-label="Replay settings">
+          <div>
+            <label for="date">Snapshot date</label>
+            <div class="dateControl">
+              <div class="picker">
+                <span data-icon="calendar-days"></span
+                ><select id="date"></select
+                ><span data-icon="chevron-down"></span>
+              </div>
+              <div class="steps">
+                <button id="back" aria-label="Previous week">
+                  <span data-icon="chevron-left"></span>
+                </button>
+                <button id="next" aria-label="Next week"><span data-icon="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label for="model">Ranking model</label>
+            <div class="picker">
+              <span data-icon="layers"></span>
+              <select id="model">
+                <option value="boosted">Boosted trees</option>
+                <option value="logistic">Logistic regression</option>
+                <option value="baseline">Workout drop</option>
+              </select>
+              <span data-icon="chevron-down"></span>
+            </div>
+          </div>
+          <div class="budget">
+            <div class="line">
+              <label for="budget">Contact budget</label><output for="budget" id="amount"></output>
+            </div>
+            <div class="slider">
+              <input id="budget" type="range" min="1" max="100" step="1" value="25" />
+              <div id="presets"><button>25</button><button>50</button><button>100</button></div>
+            </div>
+          </div>
+        </section>
+        <div id="status" class="visuallyHidden" aria-live="polite"></div>
+        <div id="notice" hidden></div>
+        <div id="visuals"></div>
+        <section class="card rankings">
+          <div class="tableHead">
+            <h2 id="rankTitle" tabindex="-1">Subscriber rankings</h2>
+            <div class="tableTools">
+              <div id="filters" role="group" aria-label="Show subscribers"></div>
+              <label class="search"
+                ><span data-icon="search"></span
+                ><input type="search" id="search" aria-label="Search subscriber ID" placeholder="Search ID"
+              /></label>
+              <button
+                id="export"
+                title="Download filtered rankings as CSV"
+                aria-label="Download filtered rankings as CSV"
+              >
+                <span data-icon="download"></span>
+              </button>
+            </div>
+          </div>
+          <button id="clearSlice" hidden></button>
+          <div class="scroll"><table id="list" aria-label="Ranked subscribers"></table></div>
+          <div class="paging">
+            <span id="count"></span>
+            <div class="steps">
+              <button id="prevPage" aria-label="Previous page">
+                <span data-icon="chevron-left"></span>
+              </button>
+              <button id="nextPage" aria-label="Next page">
+                <span data-icon="chevron-right"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+        <footer>Pennant · Simulated fitness subscriptions <span id="coverage"></span></footer>
+      </div>
+    </main>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <div class="line">
+        <h2 id="guideTitle">Dashboard guide</h2>
+        <button id="close" aria-label="Close guide"><span data-icon="x"></span></button>
+      </div>
+      <h3>Explore the overview</h3>
+      <p>
+        Use the chart to set a contact cutoff. Select an activity group to inspect its members. Press Ctrl K
+        to find a ranked subscriber by ID. The walkthrough opens a September example and restores your
+        settings on exit. Press Escape to leave it.
+      </p>
+      <h3>Choose a Friday</h3>
+      <p>
+        Each week includes active subscribers with four to ten completed membership weeks. Recent workouts
+        cover the latest two completed weeks. Change compares them with the previous two.
+      </p>
+      <h3>Set your contact list</h3>
+      <p>
+        Boosted trees and logistic regression rank by model score. Treat these scores as relative risk
+        estimates. Workout drop ranks the largest declines first. Subscriber ID breaks ties. The budget caps
+        the list at the number available.
+      </p>
+      <h3>Reveal the next 30 days</h3>
+      <p>
+        A hit is a selected subscriber who cancelled in the 30 days after the snapshot. Precision is hits
+        divided by the number selected. A missed churner cancelled outside the selected group. Switching
+        weeks hides results again.
+      </p>
+      <h3>Compare models</h3>
+      <p>
+        All methods use the same subscribers and contact budget. Before revealing, compare list overlap.
+        After revealing, compare precision and churners found. The sample uses simulated Pennant data from
+        The Work Gym.
+      </p>
+      <h3>Explore a contact budget</h3>
+      <p>
+        Click the curve or use the slider to set a budget. Before reveal, overlap counts the people shared
+        with the selected model at each budget. After reveal, recall is the share of all ranked churners
+        found. The next group includes only the newly added ranks. Use the Next filter to inspect those
+        subscribers, or apply the increase to move the cutoff. The recall target shows the shortest list
+        that would have found at least that share of churners on the selected Friday. Select a model's
+        result to apply its budget.
+      </p>
+      <h3>Investigate a subscriber</h3>
+      <p>
+        Open an ID from any ranking. The profile includes only completed workout weeks and saved September
+        scores through that Friday. Select a point to revisit an earlier snapshot. The explanation compares
+        the score with the training average. After reveal, use the Missed or False alarms filters to inspect
+        errors at the current contact budget.
+      </p>
+      <h3>Check model reliability</h3>
+      <p>
+        Each selected contact counts as a churn prediction. Accuracy counts correct predictions on both
+        sides of the cutoff. F1 is the harmonic mean of precision and recall. Click a matrix cell, risk band
+        or segment to see and export the matching subscribers. A dash means the rate is undefined.
+      </p>
+      <p>
+        ROC plots recall against the share of people who stayed but were selected. Its area (AUC) gives half
+        credit for tied scores. Average precision (AP) weights precision by each gain in recall. Both curves
+        group equal scores. The contact budget can split a tie by subscriber ID.
+      </p>
+      <p>
+        Brier score averages squared prediction errors. Expected calibration error (ECE) averages the
+        absolute gaps between predicted and observed churn across bands, weighted by band size. Lower values
+        are better for both. Small groups can give unstable estimates.
+      </p>
+    </dialog>
+    <dialog id="labPrompt" aria-labelledby="labTitle">
+      <h2 id="labTitle">Open the model lab?</h2>
+      <p>
+        This separate report shows outcomes for all four September Fridays. Your replay and interview
+        settings will stay here.
+      </p>
+      <div class="line">
+        <button id="cancelLab">Cancel</button>
+        <a class="primary" href="/model-lab" target="_blank" rel="noopener">View September results</a>
+      </div>
+    </dialog>
+  </body>
+</html>

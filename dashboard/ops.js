@@ -551,6 +551,8 @@ function render() {
       if (button.id === "score" && role === "analyst") continue;
       button.disabled = true;
       button.textContent = button.id === "score" ? "Analyst access required" : "Operator access required";
+      const action = button.getAttribute("aria-label");
+      if (action) button.setAttribute("aria-label", button.textContent + " · " + action);
     }
   }
   $("workspace").hidden = false;

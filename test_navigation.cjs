@@ -68,7 +68,8 @@ test("A delayed import cannot replace a different tab or export assignments unde
       await new Promise((resolve) => (window.finishReading = resolve));
       return prev.call(this);
     };
-    const plan = JSON.parse(localStorage.getItem("pennant.experiment.v1"));
+    const account = document.body.dataset.account;
+    const plan = JSON.parse(localStorage.getItem("pennant.experiment.v1" + (account ? "." + account : "")));
     const r = plan.rows[0];
     return (
       "plan_id,snapshot_date,subscriber_id,assignment,retained_30d\n" +
@@ -100,7 +101,7 @@ const areas = [
 for (const [url, tabs] of areas) {
   test("Layout and accessibility · " + url, async (t) => {
     const p = await open(t, url);
-    await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+    await p.evaluate(require("axe-core").source);
     await p.evaluate(() => document.fonts.ready);
     if (url === "/") {
       await p.click("#reveal");

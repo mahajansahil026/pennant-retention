@@ -150,6 +150,13 @@ test("Viewer and analyst permissions carry through to the controls", async (t) =
     await p.click("[data-page=registry]");
     await p.waitForSelector("#train");
     assert.ok(await p.isDisabled("#train"));
+    await p.click("[data-page=monitor]");
+    const review = p.locator("[data-review]").first();
+    await review.waitFor();
+    assert.ok(await review.isDisabled());
+    assert.equal(await review.innerText(), "Operator access required");
+    assert.match(await review.getAttribute("aria-label"), /^Operator access required · Mark reviewed · .+/);
+    await accessible(p);
     await p.click("#accountBar form button");
     await p.waitForURL("**/login");
   }

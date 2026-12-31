@@ -249,7 +249,10 @@ test("Unavailable trial retries and damaged local storage cannot silently replac
   await p.route("**/api/experiments", (r) => r.fulfill({ status: 503 }), { times: 1 });
   await p.goto("/experiments#design");
   await p.waitForSelector("#retry");
-  await p.evaluate(() => localStorage.setItem("pennant.experiment.v1", '{"arm":9}'));
+  await p.evaluate(() => {
+    const account = document.body.dataset.account;
+    localStorage.setItem("pennant.experiment.v1" + (account ? "." + account : ""), '{"arm":9}');
+  });
   await p.click("#retry");
   await p.waitForSelector("#clearPlan");
   assert.ok(await p.isHidden("#lock"));

@@ -12,14 +12,14 @@ This release packages the existing ranking system with a shorter [project overvi
 
 1. Use the [Windows verification commands](README.md#verify-the-release) in a fresh copy. The isolated rebuild also checks the portfolio against the per-member predictions and cancellation dates. Run `python -B portfolio/check.py` for the shorter evidence and file check.
 2. On Linux with Docker Compose, run `python3 -B container_checks.py` and `python3 -B scale_checks.py`. These create disposable stacks and test scoring, duplicate submissions, shared state, failover and rollback. See the [release verification guide](DEPLOYMENT.md#release-verification).
-3. To use the optional prebuilt Linux image locally, load it with `docker load -i pennant-phase21-tested.tar.gz`, set `PENNANT_REVISION=phase21-tested` in the environment and follow [the Docker instructions](DEPLOYMENT.md). Use `docker compose up -d --no-build --wait` after preparing credentials. The proxy and database definitions are supplied in the source ZIP.
-4. Compare file hashes to the release folder’s `SHA256SUMS.txt` using `Get-FileHash` or `sha256sum`. Run `sha256sum -c SHA256SUMS.txt` from that folder with all files present.
+3. To run the container, build from the included Dockerfile and follow [the Docker instructions](DEPLOYMENT.md). The repository also includes the proxy and database configuration.
+4. Download the [portfolio ZIP and checksums](https://github.com/mahajansahil026/pennant-retention/releases/tag/v1.0.2) into one directory. Compare `Get-FileHash pennant-portfolio.zip` with `SHA256SUMS.txt` or use `sha256sum -c SHA256SUMS.txt`.
 
 ## Publication and deployment
 
-The local bundle is ready for review. No GitHub release, public hosting, external notification or customer campaign is part of this build. The project has no assumed public repository URL or project-wide open-source license. Dataset credit and third-party notices remain in the source.
+The [public case study](https://mahajansahil026.github.io/pennant-retention/) runs entirely in the browser. It includes the same six files as the offline portfolio. GitHub serves these from the `gh-pages` branch. The [source repository](https://github.com/mahajansahil026/pennant-retention) includes the code, data, trained models, tests and documentation. Dataset credit and third-party notices remain in the source. No project-wide open-source license has been added.
 
-Before any public rollout, choose the destination, review access and publishing terms, and configure the protected production environment. Keep tokens, account files, generated databases under `data/phase14` and `data/phase15`, backups and private logs out of source control. Verify hosted readiness, routing, alerts, backup restoration and rollback in that environment. The scale rehearsal uses one database and cannot establish database high availability.
+The [Render demo](https://pennant-retention.onrender.com/) runs application revision [c12502e](https://github.com/mahajansahil026/pennant-retention/commit/c12502e) with sign-in required. The free service uses temporary storage. See the [live checks](VERIFICATION.md#render-demo) for scope and limitations. Credentials, runtime databases, audit logs and backups stay outside the repository. Deployments are manual.
 
 ## Interpretation
 

@@ -1,5 +1,13 @@
 # Pennant verification record
 
+## Render demo
+
+The [hosted application](https://pennant-retention.onrender.com/) was checked against [revision c12502e](https://github.com/mahajansahil026/pennant-retention/commit/c12502e) on December 31, 2026. Two rounds covered viewer and operator sessions at 390 and 1,360 pixels, swapping widths on the second round. Each session opened ten pages and matched the 234 saved replay rows and 36 budget checkpoints. The four sessions passed 142 API checks in total.
+
+The first deployment exposed a mismatch between the visible permission message and the accessible name of a disabled Operations button. The corrected build passed the accessibility checks for the live viewer account and local viewer and analyst tests. One strategy recovery test timed out after a simulated error. It passed on a full rerun and two isolated retries at the same six-second limit. The cause of that delay remains unknown.
+
+This was a single free instance with synthetic scoring and temporary state. Database failover, rollback and multiple approvers were tested separately from the hosted demo. These checks do not measure production capacity.
+
 ## Release 1.0.2 regression tests
 
 The Python tests exercise the CLI, artifact writers, local replay, private console, worker recovery, migration, backup, deployment controller and model checks. Install coverage.py 7.18.1 in a development environment with the project dependencies. From the project root, run these commands.

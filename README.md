@@ -1,12 +1,16 @@
-# Pennant · Subscriber retention analytics
+# Pennant · Customer churn prediction
 
 **If a fitness team can contact 25 people each Friday, who should make the list?**
 
-Pennant replays that decision on fictional subscriber histories. Pick a week, set a budget and inspect the ranking before revealing who cancelled in the next 30 days. Trace a missed case back to its workouts, then test how the answer changes with a larger budget.
+Pennant ranks fitness subscribers by their risk of cancelling in the next 30 days. Across four Fridays, logistic regression identified **15 of 17 people who cancelled**. A rule based on declining workouts found **7 of 17** at the same contact limit. The data is fictional.
 
-[Watch the 78-second demo](portfolio/demo.mp4) · [One-page case study](portfolio/case-study.pdf) · [Interview guide](INTERVIEW.md) · [Release notes](RELEASE.md)
+[Try the interactive demo](https://mahajansahil026.github.io/pennant-retention/) · [Watch 78 seconds](https://mahajansahil026.github.io/pennant-retention/demo.mp4) · [One-page PDF](https://mahajansahil026.github.io/pennant-retention/case-study.pdf) · [Full app on Render](https://pennant-retention.onrender.com/) · [Release notes](RELEASE.md)
 
-[![September 18 replay with 58 ranked subscribers and 25 available contacts](portfolio/overview.png)](portfolio/demo.mp4)
+**Try it without signing in.** [Compare the rankings](https://mahajansahil026.github.io/pennant-retention/#results) at 25 contacts a week, then switch to 50. The selected model catches all 39 positive weekly cases at 50, but precision falls from 29% to 19.5%. Would your team double the outreach for that gain?
+
+[![September 18 replay with 58 ranked subscribers and 25 available contacts](portfolio/overview.png)](https://mahajansahil026.github.io/pennant-retention/)
+
+The public demo includes the walkthrough, budget comparison and diagrams. The [Render application](https://pennant-retention.onrender.com/) requires a viewer or operator account. Its free instance can sleep and its session and activity history are temporary. To explore the full replay without credentials, [run it locally](#try-it-locally).
 
 ## What the model found
 
@@ -24,11 +28,13 @@ One cancellation can fall in several weekly windows. The boosted challenger gain
 
 ## Try it locally
 
-For a quick preview, download the project and open [portfolio/index.html](portfolio/index.html) in a browser. The video, budget comparison and diagrams work offline. GitHub shows the HTML source, so open the downloaded file locally.
+For an offline preview, [download the portfolio ZIP](https://github.com/mahajansahil026/pennant-retention/releases/download/v1.0.2/pennant-portfolio.zip), extract it and open `index.html`. Keep the video, PDF and diagrams beside it.
 
-For the interactive application, use Python 3.15.2 with the pinned packages. Run these commands from the repository root on Windows.
+For the interactive application, use Git and Python 3.15.2. Run these commands in Windows PowerShell.
 
 ```powershell
+git clone https://github.com/mahajansahil026/pennant-retention.git
+cd pennant-retention
 python -m venv .venv
 $pythonExe = ".\.venv\Scripts\python.exe"
 & $pythonExe -m pip install --only-binary=:all: -r requirements-production.txt

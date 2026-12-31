@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pennant · Choosing 25 subscribers</title>
+<style>
+:root{--ink:#102447;--muted:#445b77;--blue:#4543c5;--teal:#087263;--rule:#dbe3f1}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+header,main,footer{width:min(91%,1230px);margin:auto}header,nav,.row,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:88px;border-bottom:1px solid var(--rule)}.wordmark{font-size:24px;letter-spacing:-1px;font-weight:750;display:flex;align-items:center;gap:11px}
+.mark{display:flex;align-items:end;justify-content:center;gap:3px;background:var(--blue);width:35px;height:35px;border-radius:10px;padding:8px}.mark i{background:white;width:4px;height:12px;transform:skew(-14deg)}.mark i:nth-child(2){height:20px}.mark i:last-child{height:15px;opacity:.72}
+a{color:#393cb4;text-underline-offset:4px;text-decoration-thickness:1px}nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #006c91;outline-offset:4px}
+.hero{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:5%;padding:65px 0 56px}.hero>*{min-width:0}
+.eyebrow{display:block;font-size:13px;letter-spacing:1.7px;text-transform:uppercase;font-weight:700;color:var(--teal)}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(38px,4.4vw,64px);letter-spacing:-.047em;line-height:1.06;margin:17px 0 23px}h1 span{color:var(--blue);white-space:nowrap}h2{font-size:clamp(27px,3vw,38px);line-height:1.14;letter-spacing:-.035em;margin:9px 0 12px}p{color:var(--muted);max-width:74ch}
+.hero p{font-size:18px;margin-bottom:27px}.button{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:12px 19px;border-radius:9px;font-weight:600}video{background:#102447;width:100%;aspect-ratio:16/9;display:block;border:1px solid var(--rule);border-radius:16px;box-shadow:0 16px 38px #1a336519}
+figcaption,details{font-size:14px;color:var(--muted);margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--blue)}details p{margin:8px 0!important;font-size:15px!important}
+section{padding:48px 0;border-top:1px solid var(--rule)}.seg{background:#edf1fa;padding:5px;display:flex;border-radius:11px;gap:5px}button{font:600 16px "Segoe UI",sans-serif;color:#364a68;background:transparent;border:0;border-radius:8px;min-width:64px;min-height:42px;cursor:pointer}button[aria-pressed=true]{background:var(--blue);color:#fff}button:hover:not([aria-pressed=true]){background:white}
+.evidence{display:grid;grid-template-columns:1.7fr 1fr;gap:4%;margin:30px 0 18px;align-items:center}.bars{display:grid;gap:22px}.bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;font-weight:600}.bar strong{font-variant-numeric:tabular-nums}.rail{height:16px;background:#edf1f8;border-radius:6px;grid-column:span 2;overflow:hidden}.rail i{display:block;height:100%;background:#8497b2;border-radius:6px}.bar:nth-child(2) i{background:var(--teal)}.bar:nth-child(3) i{background:#6961d5}
+aside{min-height:215px;padding:24px;background:#eef7f5;border-radius:16px}aside strong{display:block;color:#075e54;font-size:35px;line-height:1.15;letter-spacing:-1px}aside p{color:#254e50;margin:10px 0 0}aside b{font-size:15px}.note{font-size:15px;max-width:96ch}.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}.diagrams img{width:100%;height:auto;border:1px solid var(--rule);display:block;border-radius:10px}
+footer{border-top:1px solid var(--rule);padding:28px 0 36px;color:var(--muted);font-size:14px}
+@media(max-width:900px){.hero,.evidence,.diagrams{grid-template-columns:1fr;gap:25px}.hero,section{padding:34px 0}header{padding:20px 0}.hero p{font-size:17px}aside{min-height:0}nav{gap:14px}.bar{font-size:15px}.wordmark{font-size:22px}}
+@media(max-width:450px){header{gap:10px}nav{gap:12px}nav a{font-size:14px}.bar{font-size:14px}h1{font-size:36px}aside{padding:20px}.row{gap:12px}}
+</style></head>
+<body>
+<header><div class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Pennant</div>
+<nav aria-label="Case study"><a href="#results">Results</a><a href="#design">Architecture</a><a href="case-study.pdf">PDF summary ↗</a><a href="https://github.com/mahajansahil026/pennant-retention">GitHub ↗</a></nav></header>
+<main>
+<div class="hero">
+<div><span class="eyebrow">Churn prediction · Case study</span>
+<h1>Who gets the next <span>25 calls?</span></h1>
+<p>A fitness team has one Friday and a limited contact list. Can a model spot more upcoming cancellations than a simple drop in workouts?</p>
+<a href="#results" class="button">Compare the rankings ↓</a></div>
+<figure><video controls playsinline preload="metadata" poster="overview.png" aria-label="Silent, captioned 78-second Pennant walkthrough" aria-describedby="demo-caption" src="demo.mp4"></video>
+<figcaption class="row" id="demo-caption"><span>78 seconds · Silent with on-screen text</span><a href="demo.mp4">Open video ↗</a></figcaption>
+<details><summary>Read the walkthrough</summary>
+<p><b>00:00 · Choose the list.</b> On September 18, 58 of 162 active members have comparable histories. Freeze 25 selections before revealing who cancels in the next 30 days.</p>
+<p><b>00:19 · Reveal outcomes.</b> Both original models find 8 of 10 churners. The rule finds 2. Doubling the boosted list adds two hits. At 25, the model flags 17 who stay and misses two who leave.</p>
+<p><b>00:41 · Investigate a miss.</b> Member 10150 drops from three workouts to one. The original boosted model ranks them 41st. The rule places them 14th. Feature contributions explain the prediction, while the reason for cancellation is unknown.</p>
+<p><b>00:53 · Compare four weeks.</b> The optimized models find the same 15 of 17 people. Logistic regression finds 29 positive rows, boosted trees 30 and the rule 12. To measure prevented churn, randomize eligible subscribers to outreach and control groups. The data is fictional and no messages were sent.</p>
+</details></figure>
+</div>
+<section id="results" aria-labelledby="result-title">
+<div class="row"><div><span class="eyebrow">Optimized models · September 2026</span><h2 id="result-title">Four Fridays, one weekly budget</h2></div>
+<div class="seg" role="group" aria-label="Maximum contacts per Friday"><button aria-pressed="true">25</button><button aria-pressed="false">50</button><button aria-pressed="false">100</button></div></div>
+<p>Each bar counts positive subscriber-weeks in the top-ranked list. Choose a weekly limit to see the trade-off across 234 eligible rows from 79 people.</p>
+<div class="evidence" aria-live="polite" aria-atomic="true">
+<div class="bars">
+<div class="bar">Workout drop<strong></strong><div class="rail"><i></i></div></div>
+<div class="bar">Logistic · July selection<strong></strong><div class="rail"><i></i></div></div>
+<div class="bar">Boosted · challenger<strong></strong><div class="rail"><i></i></div></div>
+</div>
+<aside><strong id="recall"></strong><b>Recall · selected logistic model</b><p id="precision"></p><p id="detail"></p></aside>
+</div>
+<noscript>At 25 per Friday, logistic regression found 29 of 39 positive rows, boosted trees 30 and workout drop 12. Both models found 15 of 17 distinct churners.</noscript>
+<p class="note">A cancellation can appear in more than one 30-day window. September was examined during development. A fresh period would help test whether the challenger’s one additional hit at 25 holds up.</p>
+</section>
+<section id="design" aria-labelledby="design-title">
+<span class="eyebrow">Engineering</span><h2 id="design-title">From closed weeks to a scored list</h2>
+<p>Only completed weeks contribute to each snapshot. Five July validation dates selected the model before a September 1 freeze. Open either diagram for a closer look.</p>
+<div class="diagrams">
+<figure><a href="architecture.svg"><img src="architecture.svg" alt="System architecture from Python and SQLite to replay, scoring and PostgreSQL" width="1200" height="652"></a><figcaption>01 · Replay and authenticated scoring</figcaption></figure>
+<figure><a href="pipeline.svg"><img src="pipeline.svg" alt="ML pipeline covering eligibility, labels, five training folds, freeze and evaluation" width="1200" height="652"></a><figcaption>02 · Training and evaluation</figcaption></figure>
+</div>
+<p><b>What would I test next?</b> Randomize outreach among consenting subscribers and compare 30-day retention with a control group. Ranking performance alone cannot tell us how many cancellations a call would prevent.</p>
+</section>
+</main>
+<footer><span>Fictional data from <a href="https://theworkgym.com/datasets/customer-churn/">The Work Gym</a> · April–October 2026</span><a href="case-study.pdf">Download the one-page case study ↗</a></footer>
+<script type="application/json" id="scores">{"25":[100,12,29,30,15],"50":[200,30,39,39,17],"100":[234,39,39,39,17]}</script>
+<script>
+const scores=JSON.parse(document.querySelector('#scores').textContent)
+const buttons=[...document.querySelectorAll('.seg button')]
+const notes={
+  25:'Both models identified the same 15 of 17 distinct churners. The rule identified seven.',
+  50:'The extra 100 slots found ten more positive rows for logistic regression. Both models reached all 17 churners.',
+  100:'Only 57 to 61 members qualified per Friday. Every method selected the entire pool, so the ranking no longer mattered.'
+}
+function show(limit){
+  const [slots,rule,selected,challenger,people]=scores[limit]
+  const percent=value=>(100*value).toFixed(1).replace(/\.0$/,'')+'%'
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.textContent===limit)))
+  document.querySelectorAll('.bar').forEach((el,i)=>{
+    const hits=[rule,selected,challenger][i]
+    el.querySelector('strong').textContent=hits+' / 39'
+    el.querySelector('i').style.width=percent(hits/39)
+  })
+  document.querySelector('#recall').textContent=percent(selected/39)
+  document.querySelector('#precision').textContent=selected+' hits in '+slots+' slots · '+percent(selected/slots)+' precision · '+people+' distinct churners'
+  document.querySelector('#detail').textContent=notes[limit]
+}
+buttons.forEach(b=>b.addEventListener('click',()=>show(+b.textContent)))
+show(25)
+</script>
+</body></html>
